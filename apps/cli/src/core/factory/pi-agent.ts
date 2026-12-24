@@ -67,7 +67,9 @@ export async function openPiLogin(agentDir = join(homedir(), ".pi", "agent")): P
 		// Refreshes an expired token now, so that a dead login stops the run before anything else happens.
 		if (!(await runtime.getAuth(model))) throw new Error("no usable login");
 	} catch (error) {
-		throw new FactoryTaskError(`The stored '${provider}' login no longer works: ${(error as Error).message}. ${help}`);
+		throw new FactoryTaskError(
+			`The stored '${provider}' login no longer works: ${(error as Error).message}. ${help}`,
+		);
 	}
 	return { runtime, model };
 }

@@ -229,7 +229,9 @@ describe("factory Pi login (A14)", () => {
 
 	it("refuses a login that can no longer be refreshed", async () => {
 		save("settings.json", { defaultProvider: "openai", defaultModel: "gpt-6.1-sol" });
-		save("auth.json", { openai: { type: "oauth", access: "a", refresh: "r", expires: 1, clientId: "c", scopes: [] } });
+		save("auth.json", {
+			openai: { type: "oauth", access: "a", refresh: "r", expires: 1, clientId: "c", scopes: [] },
+		});
 		vi.stubGlobal("fetch", async () => new Response('{"error":"invalid_grant"}', { status: 400 }));
 		try {
 			await expect(openPiLogin(agentDir)).rejects.toThrow(/no longer works.*invalid_grant/s);
