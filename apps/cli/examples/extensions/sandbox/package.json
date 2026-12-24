@@ -1,0 +1,19 @@
+{
+	"name": "engineering-runtime-extension-sandbox",
+	"private": true,
+	"version": "1.15.1",
+	"type": "module",
+	"scripts": {
+		"clean": "echo 'nothing to clean'",
+		"build": "echo 'nothing to build'",
+		"check": "echo 'nothing to check'"
+	},
+	"engineeringRuntime": {
+		"extensions": [
+			"./index.ts"
+		]
+	},
+	"dependencies": {
+		"@anthropic-ai/sandbox-runtime": "0.0.26"
+	}
+}

@@ -1,0 +1,120 @@
+name: Security Verification
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Security Diff Verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Candidate Code at Base and Head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set Up Node.js Environment
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+
+      # Install only; --ignore-scripts guarantees no candidate script executes.
+      - name: Install Dependencies Without Lifecycle Scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # Build the verifier CLI with direct pinned-toolchain invocations.
+      # The repo invariant (see apps/cli/test/security-ci-template.test.ts)
+      # forbids running candidate-defined npm scripts in this workflow, so the
+      # steps below mirror the package build graph command-for-command instead
+      # of calling `npm run build`. Keep in sync with the package.json scripts.
+      - name: Build Repository CLI
+        run: |
+          ./node_modules/.bin/tsgo -p packages/observability/tsconfig.build.json
+          node packages/providers/scripts/check-model-data.ts
+          ./node_modules/.bin/tsgo -p packages/providers/tsconfig.build.json
+          rm -rf packages/providers/dist/providers/data
+          cp -r packages/providers/src/providers/data packages/providers/dist/providers/data
+          ./node_modules/.bin/tsgo -p packages/runtime/tsconfig.build.json
+          ./node_modules/.bin/tsgo -p packages/tui/tsconfig.build.json
+          ./node_modules/.bin/tsgo -p apps/cli/tsconfig.build.json
+          chmod +x apps/cli/dist/cli.js apps/cli/dist/rpc-entry.js
+          mkdir -p apps/cli/dist/modes/interactive/theme
+          cp apps/cli/src/modes/interactive/theme/*.json apps/cli/dist/modes/interactive/theme/
+          mkdir -p apps/cli/dist/modes/interactive/assets
+          cp apps/cli/src/modes/interactive/assets/*.png apps/cli/dist/modes/interactive/assets/
+          mkdir -p apps/cli/dist/core/export-html/vendor
+          cp apps/cli/src/core/export-html/template.html apps/cli/src/core/export-html/template.css apps/cli/src/core/export-html/template.js apps/cli/dist/core/export-html/
+          cp apps/cli/src/core/export-html/vendor/*.js apps/cli/dist/core/export-html/vendor/
+          node scripts/build-cli-bundle.mjs
+
+      - name: Install Verified Security Toolchain
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y python3-pip
+          pip3 install --no-cache-dir semgrep==1.164.0
+          curl -sSL -o /tmp/gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_linux_x64.tar.gz
+          echo "cb49b7de5ee986510fe8666ca0273a6cc15eb82571f2f14832c9e8920751f3a4  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo mv /tmp/gitleaks /usr/local/bin/gitleaks
+          rm -f /tmp/gitleaks.tar.gz
+
+      # The verifier refuses policies inside the candidate tree, so stage the
+      # owner policy outside it. Prefer the base (trusted) revision; fall back
+      # to the workspace copy with a loud notice when the base predates it.
+      - name: Stage Trusted Policy Outside Candidate Tree
+        run: |
+          mkdir -p "${RUNNER_TEMP}/trusted-policy" "${RUNNER_TEMP}/security-bundle"
+          if git cat-file -e "${BASE_SHA}:.github/security-policy.json" 2>/dev/null; then
+            git show "${BASE_SHA}:.github/security-policy.json" > "${RUNNER_TEMP}/trusted-policy/policy.json"
+            echo "Policy staged from trusted base ${BASE_SHA}"
+          else
+            cp "${GITHUB_WORKSPACE}/.github/security-policy.json" "${RUNNER_TEMP}/trusted-policy/policy.json"
+            echo "NOTICE: base policy unavailable; staged workspace copy" >&2
+          fi
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+
+      - name: Run Security Doctor
+        run: |
+          node apps/cli/dist/cli.js security doctor \
+            --policy .github/security-policy.json
+
+      - name: Execute Standalone Security Verification
+        id: security_verify
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha || github.event.before }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha || github.sha }}"
+
+          node apps/cli/dist/cli.js security verify \
+            --repo "${GITHUB_WORKSPACE}" \
+            --base "${BASE_SHA}" \
+            --head "${HEAD_SHA}" \
+            --policy "${RUNNER_TEMP}/trusted-policy/policy.json" \
+            --output "${RUNNER_TEMP}/security-bundle"
+
+      - name: Publish Step Summary
+        if: always()
+        run: |
+          if [ -f "${RUNNER_TEMP}/security-bundle/report.md" ]; then
+            cat "${RUNNER_TEMP}/security-bundle/report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Redacted Security Report Bundle
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: security-report-bundle
+          path: ${{ runner.temp }}/security-bundle/
+          retention-days: 14

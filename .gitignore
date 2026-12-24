@@ -1,0 +1,59 @@
+node_modules/
+dist/
+.artifacts/
+*.log
+.DS_Store
+*.tsbuildinfo
+# packages/*/node_modules/
+packages/*/dist/
+packages/*/dist-chrome/
+packages/*/dist-firefox/
+packages/providers/src/providers/.model-generation-*/
+*.cpuprofile
+__pycache__/
+
+# Environment
+.env
+
+# Editor files
+.vscode/
+.zed/
+.idea/
+.claude/
+.agent-work/
+*.swp
+*.swo
+*~
+
+# Package specific
+.npm/
+coverage/
+.nyc_output/
+tui-debug.log
+compaction-results/
+.opencode/
+syntax.jsonl
+out.jsonl
+out.html
+apps/cli/binaries/
+todo.md
+collect.sh
+
+.worktrees/
+target/
+crates/**/target/
+
+# Maintainer working notes and agent configuration: kept out of this repository.
+# `npm run check:ignored` fails if one of these is committed anyway.
+/AGENTS.md
+/CLAUDE.md
+/REVIEW.md
+/.agent-protected-paths
+/.agents/
+/.codex/
+/.cursor/
+/.knowledge.git/
+/archive/
+/context/
+/docs/
+/plans/

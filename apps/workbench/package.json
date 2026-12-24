@@ -1,0 +1,29 @@
+{
+	"name": "@engineering-runtime/workbench",
+	"version": "0.1.0",
+	"description": "Project workbench (Plan 10, 10.1-10.6): labeled fixture prototype, live read-only ProjectService views with explicit unknown/empty states, governed loopback mutations (allowlisted commands, owner one-time-code session), and accessible bounded-output rendering.",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"clean": "shx rm -rf dist",
+		"build": "tsgo -p tsconfig.build.json",
+		"test": "vitest --run",
+		"test:e2e": "vitest --run test/e2e.test.ts"
+	},
+	"dependencies": {
+		"@engineering-runtime/runtime": "^0.1.0",
+		"react": "19.3.0",
+		"react-dom": "19.3.0"
+	},
+	"devDependencies": {
+		"@types/node": "22.19.19",
+		"@types/react": "19.3.0",
+		"@types/react-dom": "19.3.0",
+		"shx": "0.4.0",
+		"typescript": "5.9.3",
+		"vitest": "4.1.9"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}

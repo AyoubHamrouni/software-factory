@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check
+        run: npm run check
+      # `check` repairs formatting in place; a repair here means it was committed unformatted.
+      - name: Refuse unformatted files
+        run: git diff --exit-code
+      - name: Test sandbox runner and scripts
+        run: npm run test:host && npm run test:scripts
+
+  test:
+    name: test (${{ matrix.suite }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: cli
+            workspaces: -w @engineering-runtime/cli
+          - suite: packages
+            workspaces: -w @engineering-runtime/runtime -w @engineering-runtime/evals -w @engineering-runtime/providers -w @engineering-runtime/observability -w @engineering-runtime/workbench -w @engineering-runtime/tui
+    env:
+      # Vitest leaves one core free by default, which means one worker on a two-core runner.
+      VITEST_MAX_WORKERS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fd-find ripgrep bubblewrap
+          sudo ln -s "$(which fdfind)" /usr/local/bin/fd
+          # The sandbox mounts the host /usr, so the tests need node at /usr/bin/node.
+          sudo cp "$(which node)" /usr/bin/node
+
+      # Same pins as .github/security-policy.json and the Security Verification workflow.
+      - name: Install scanners
+        run: |
+          pip3 install --break-system-packages --no-cache-dir semgrep==1.164.0
+          curl -sSfL -o /tmp/gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_linux_x64.tar.gz
+          echo "cb49b7de5ee986510fe8666ca0273a6cc15eb82571f2f14832c9e8920751f3a4  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          sudo tar -xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks
+
+      # Ubuntu 24.04 blocks unprivileged user namespaces, and the sandbox tests skip without them.
+      # The second command fails the job if the sandbox still cannot start, so they can never skip here.
+      - name: Allow and prove the sandbox
+        if: matrix.suite == 'packages'
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --unshare-pid --unshare-net /usr/bin/true
+          npm run build:host:dev
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build
+        run: npm run build
+      - name: Test
+        run: npm test ${{ matrix.workspaces }}

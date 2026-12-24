@@ -1,0 +1,5 @@
+{
+  "name": "repo-api",
+  "revision": "rev-api-202",
+  "description": "User management API endpoints and validation schemas"
+}

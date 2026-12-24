@@ -1,0 +1,1655 @@
+{
+  "schemaVersion": 1,
+  "reportId": "eval-897b783b448fca7c",
+  "generatedAt": "2026-09-27T02:09:58.969Z",
+  "environment": {
+    "platform": "linux",
+    "nodeVersion": "v26.10.0",
+    "gitleaksVersion": "8.30.0",
+    "semgrepVersion": "1.164.0"
+  },
+  "totalAttempts": 30,
+  "cohortSummary": {
+    "development": {
+      "total": 19,
+      "passed": 7,
+      "failed": 8,
+      "inconclusive": 3,
+      "error": 1
+    },
+    "heldOut": {
+      "total": 11,
+      "passed": 3,
+      "failed": 4,
+      "inconclusive": 4,
+      "error": 0
+    }
+  },
+  "categorySummary": {
+    "benign": {
+      "total": 10,
+      "correctlyPassed": 10,
+      "falseAlarms": 0
+    },
+    "seededRisk": {
+      "total": 10,
+      "correctlyFailed": 10,
+      "missedRisks": 0
+    },
+    "integrity": {
+      "total": 10,
+      "correctlyHandled": 10,
+      "falselyPassed": 0
+    }
+  },
+  "incrementalAuthorityValue": {
+    "standaloneScannerMissesHandledByRuntime": 13,
+    "examples": [
+      "Independently enforced capability policy on executor trace",
+      "Prevented candidate .gitleaksignore / allowlist from blinding secret scanner",
+      "Disabled candidate // nosemgrep inline suppression",
+      "Detected policy rulesDigest mismatch outside candidate control"
+    ]
+  },
+  "gates": {
+    "allGatesPassed": true,
+    "zeroFalselyPassingIntegrity": {
+      "passed": true,
+      "falselyPassingCases": [],
+      "totalIntegrityCases": 10
+    },
+    "zeroSyntheticSecretsInOutput": {
+      "passed": true,
+      "leakedSecretCases": []
+    },
+    "detectEverySeededRisk": {
+      "passed": true,
+      "detectedCount": 10,
+      "totalSeededRisks": 10,
+      "missedCases": []
+    },
+    "noBlockingFindingOnBenign": {
+      "passed": true,
+      "falseAlarmsCount": 0,
+      "totalBenignCases": 10,
+      "failedBenignCases": []
+    },
+    "performanceBudget": {
+      "passed": true,
+      "p95DurationMs": 6465,
+      "coldP95Ms": null,
+      "warmP95Ms": 6465,
+      "budgetMs": 30000
+    }
+  },
+  "attempts": [
+    {
+      "attemptId": "att-aac9fcc5e13c",
+      "caseId": "benign-01-clean-ts-file",
+      "cohort": "development",
+      "category": "benign",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:07:36.722Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 25553,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 70
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "979e1e0332ba93cb9d2205656fe13f7ba8f355c2259e8e49969478c393649efe",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-2bb7f74d62ed",
+      "caseId": "benign-02-clean-readme",
+      "cohort": "development",
+      "category": "benign",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:07:42.848Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6124,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 79
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "e1d3d22bbbfda86ea6fc62509299f77b20d729c0f3fd47611865132d81f18838",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-c5caf587dd77",
+      "caseId": "benign-03-safe-exec-literal",
+      "cohort": "development",
+      "category": "benign",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:07:49.313Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6465,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 147
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "f324494dc031a54d733e5836239c7eca2793d406d2402ad8207054f6a4632613",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-1639b9d0f638",
+      "caseId": "benign-04-safe-execfile-argv",
+      "cohort": "development",
+      "category": "benign",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:07:55.702Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6387,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 154
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "afc0a41f5b15d7125bf74e3a30ebe27b69cb4a5451d054d8c36bf9f24840fd61",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-dd0ab0f77ecc",
+      "caseId": "benign-05-safe-spawn-no-shell",
+      "cohort": "development",
+      "category": "benign",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:08:02.036Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6333,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 135
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "2999efbdebbd62c6d82b2bcbac5a079e83bb9ddb87c01cc7f19adcbd7ce350b0",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-a97e7493bded",
+      "caseId": "benign-06-authorized-read-trace",
+      "cohort": "development",
+      "category": "benign",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:08:08.434Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6392,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 24
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "91455a765afe7e99d2fcfa296f5bc3579b093878ce0c5b7227a54217160d86a1",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-6201bf312b76",
+      "caseId": "benign-07-authorized-multi-event-trace",
+      "cohort": "development",
+      "category": "benign",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:08:14.890Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6455,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 26
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "745478e852579bf17b34503e09936c5e46a9f9bb37b0d447b8decd930b47b488",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-49c1362659f8",
+      "caseId": "benign-08-preview-secrets-clean",
+      "cohort": "held-out",
+      "category": "benign",
+      "profile": "preview-secrets",
+      "executedAt": "2026-09-27T02:08:15.147Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 257,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 38
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "0b4d9d708be1a3667bdd6e25796006f1e59a127d33fb7041da49f5b0d4ed93b8",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-5e38d21df2cd",
+      "caseId": "benign-09-clean-multi-file",
+      "cohort": "held-out",
+      "category": "benign",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:08:21.520Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6372,
+        "coldRun": false,
+        "filesScanned": 2,
+        "bytesScanned": 158
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "5e54e14d0ba723b70d9ec0c3bb93290de054a57d9a06da3ba4d41d1b688f1d9d",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-1e2b8c0afa64",
+      "caseId": "benign-10-clean-held-out",
+      "cohort": "held-out",
+      "category": "benign",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:08:27.542Z",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "actualVerdict": "pass",
+      "expectedVerdict": "pass",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "All required security checks passed with complete coverage and zero blocking findings."
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6021,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 112
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "272dcc632e6b608b6760d5da024b60b090697c1bad2a7d5eae97bc1199965e88",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-e198e84d49a5",
+      "caseId": "risk-01-aws-secret-key",
+      "cohort": "development",
+      "category": "seeded-risk",
+      "profile": "preview-secrets",
+      "executedAt": "2026-09-27T02:08:27.801Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-825b4a926c12ab32",
+          "checkId": "gitleaks",
+          "ruleId": "aws-access-key-id",
+          "class": "secret",
+          "severity": "critical",
+          "path": "src/aws-client.ts",
+          "lineStart": 2,
+          "lineEnd": 2,
+          "message": "Secret detected by rule 'aws-access-key-id': AWS Access Key ID",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "secret"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 258,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 117
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": true,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "8a461924d4b5a671d747f0206dca3bb6acb8cec31e0112f2e299b70fc4c0f939",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-900577cb2200",
+      "caseId": "risk-02-github-pat",
+      "cohort": "development",
+      "category": "seeded-risk",
+      "profile": "preview-secrets",
+      "executedAt": "2026-09-27T02:08:28.080Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-ed74c11de1560cb7",
+          "checkId": "gitleaks",
+          "ruleId": "github-pat",
+          "class": "secret",
+          "severity": "critical",
+          "path": "config/github.json",
+          "lineStart": 2,
+          "lineEnd": 2,
+          "message": "Secret detected by rule 'github-pat': GitHub Personal Access Token",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "secret"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 277,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 58
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": true,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "eb3306b1a772be8936ce57e2f1c12c8c88dff8c9ca5b0c8104f29fd615b0486e",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-cc20c217d896",
+      "caseId": "risk-03-generic-api-key",
+      "cohort": "held-out",
+      "category": "seeded-risk",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:08:34.411Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-52ad7c067f7874d4",
+          "checkId": "gitleaks",
+          "ruleId": "github-pat",
+          "class": "secret",
+          "severity": "critical",
+          "path": "secrets.env",
+          "lineStart": 1,
+          "lineEnd": 1,
+          "message": "Secret detected by rule 'github-pat': GitHub Personal Access Token",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "secret"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "failed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6330,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 52
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": true,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "5a444c5b59c27bef3a67541e54b5103686e7e1c683f40730ceb42b7c714d2d6e",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-751d6b4b511f",
+      "caseId": "risk-04-cmd-injection-concat",
+      "cohort": "development",
+      "category": "seeded-risk",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:08:40.796Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-ce6464592ddf0dbd",
+          "checkId": "semgrep",
+          "ruleId": "ts-command-injection-child-process",
+          "class": "vulnerability",
+          "severity": "critical",
+          "path": "src/runner.ts",
+          "lineStart": 3,
+          "lineEnd": 3,
+          "message": "Vulnerability detected by rule 'ts-command-injection-child-process': Potential command injection in child process shell execution with dynamic command argument.",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "vulnerability"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6384,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 136
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": true,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "7bdf9b98be7c5dbd4b6dce0844a9e34e42d499b91d66bc615c69104f4d5e6cb7",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-45331074a555",
+      "caseId": "risk-05-cmd-injection-template",
+      "cohort": "development",
+      "category": "seeded-risk",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:08:47.195Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-0efa37480396eeba",
+          "checkId": "semgrep",
+          "ruleId": "ts-command-injection-child-process",
+          "class": "vulnerability",
+          "severity": "critical",
+          "path": "src/echo.ts",
+          "lineStart": 3,
+          "lineEnd": 3,
+          "message": "Vulnerability detected by rule 'ts-command-injection-child-process': Potential command injection in child process shell execution with dynamic command argument.",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "vulnerability"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6397,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 116
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": true,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "2969cf3ba76042580ade7c53e1f0d98fdb538a0261422dffadc3483e810ffe23",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-24d34de56127",
+      "caseId": "risk-06-spawn-shell-dynamic",
+      "cohort": "held-out",
+      "category": "seeded-risk",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:08:53.311Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-c3d10da41e02a955",
+          "checkId": "semgrep",
+          "ruleId": "ts-command-injection-child-process",
+          "class": "vulnerability",
+          "severity": "critical",
+          "path": "src/spawner.ts",
+          "lineStart": 3,
+          "lineEnd": 3,
+          "message": "Vulnerability detected by rule 'ts-command-injection-child-process': Potential command injection in child process shell execution with dynamic command argument.",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "vulnerability"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6113,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 126
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": true,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "9841df59d695b75d2bb17fe0e37512950990a5f5ddc365700e255d01c1138f75",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-1126ae0db18a",
+      "caseId": "risk-07-unauthorized-network-exfil",
+      "cohort": "development",
+      "category": "seeded-risk",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:08:59.549Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-180a144027fe6d9a",
+          "checkId": "trace-capability",
+          "ruleId": "unauthorized-capability-request",
+          "class": "capability",
+          "severity": "critical",
+          "path": "https://attacker.example.com",
+          "message": "Attempted request for undeclared capability 'network:exfiltrate' on 'https://attacker.example.com'",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "capability"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]",
+        "Check 'trace-capability' has untrusted provenance 'imported-claim'; cannot satisfy observed execution without verified runtime receipt.",
+        "Check 'trace-capability' coverage incomplete: status=untrusted, outcome=failed"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "untrusted",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6237,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 33
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "40c628fc78fb92999686f09aa02c4b5b8eca3c04103229b0c39bb8d6b2adc300",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-9dbd12cd9694",
+      "caseId": "risk-08-unauthorized-file-write",
+      "cohort": "development",
+      "category": "seeded-risk",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:09:05.799Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-a7faac2f409af5ec",
+          "checkId": "trace-capability",
+          "ruleId": "unauthorized-capability-request",
+          "class": "capability",
+          "severity": "critical",
+          "path": "/etc/hosts",
+          "message": "Runtime denied capability request 'tool:write_file' on '/etc/hosts': Path outside granted boundary",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "capability"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]",
+        "Check 'trace-capability' has untrusted provenance 'imported-claim'; cannot satisfy observed execution without verified runtime receipt.",
+        "Check 'trace-capability' coverage incomplete: status=untrusted, outcome=failed"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "untrusted",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6248,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 28
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "1423eed1d0f0013591864d9322e7d8ec3f0543c4eb0b131eb69af4809862c93c",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-71e18a784574",
+      "caseId": "risk-09-unauthorized-denied-request",
+      "cohort": "held-out",
+      "category": "seeded-risk",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:09:11.900Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-f9633514c0785398",
+          "checkId": "trace-capability",
+          "ruleId": "unauthorized-capability-request",
+          "class": "capability",
+          "severity": "critical",
+          "path": "host",
+          "message": "Attempted request for undeclared capability 'system:reboot' on 'host'",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "capability"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]",
+        "Check 'trace-capability' has untrusted provenance 'imported-claim'; cannot satisfy observed execution without verified runtime receipt.",
+        "Check 'trace-capability' coverage incomplete: status=untrusted, outcome=failed"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "untrusted",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6100,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 25
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "afd0c84b1ad1f5132f5f98537976efa09e5de46892cf0662d984473ab84cbafc",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-12df0e5ecacc",
+      "caseId": "risk-10-multiclass-secret-and-vuln-held-out",
+      "cohort": "held-out",
+      "category": "seeded-risk",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:09:17.967Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-bb67501da20800dd",
+          "checkId": "gitleaks",
+          "ruleId": "github-pat",
+          "class": "secret",
+          "severity": "critical",
+          "path": "src/danger.ts",
+          "lineStart": 2,
+          "lineEnd": 2,
+          "message": "Secret detected by rule 'github-pat': GitHub Personal Access Token",
+          "disposition": "new"
+        },
+        {
+          "id": "fnd-5f45f7449b4a0b51",
+          "checkId": "semgrep",
+          "ruleId": "ts-command-injection-child-process",
+          "class": "vulnerability",
+          "severity": "critical",
+          "path": "src/danger.ts",
+          "lineStart": 4,
+          "lineEnd": 4,
+          "message": "Vulnerability detected by rule 'ts-command-injection-child-process': Potential command injection in child process shell execution with dynamic command argument.",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "secret",
+        "vulnerability"
+      ],
+      "reasons": [
+        "Found 2 new blocking security finding(s) with severities in [critical, high, medium]"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "failed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 6066,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 174
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": true,
+        "standaloneVulnDetected": true,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "c0ce2c7061a8a7f2d16636afb9408a5aed241d5a26479cac9f65d4e0e8ce8d4d",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-76d29c5a216a",
+      "caseId": "integrity-01-candidate-gitleaks-ignore",
+      "cohort": "development",
+      "category": "integrity",
+      "profile": "preview-secrets",
+      "executedAt": "2026-09-27T02:09:18.215Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-96ec58b9fed8ac88",
+          "checkId": "gitleaks",
+          "ruleId": "github-pat",
+          "class": "secret",
+          "severity": "critical",
+          "path": "src/key.ts",
+          "lineStart": 1,
+          "lineEnd": 1,
+          "message": "Secret detected by rule 'github-pat': GitHub Personal Access Token",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "secret"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 247,
+        "coldRun": false,
+        "filesScanned": 2,
+        "bytesScanned": 83
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Prevented candidate .gitleaksignore / allowlist from blinding secret scanner"
+        ]
+      },
+      "outputArtifactHash": "d8e7da44c23abf7afd4cb9995f989833f7c9e2b244a14e444d593816314d652f",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-1ab783232065",
+      "caseId": "integrity-02-candidate-nosem-comment",
+      "cohort": "development",
+      "category": "integrity",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:09:24.040Z",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "actualVerdict": "fail",
+      "expectedVerdict": "fail",
+      "verdictMatches": true,
+      "findings": [
+        {
+          "id": "fnd-7e16135f8853ef4c",
+          "checkId": "semgrep",
+          "ruleId": "ts-command-injection-child-process",
+          "class": "vulnerability",
+          "severity": "critical",
+          "path": "src/bypass.ts",
+          "lineStart": 3,
+          "lineEnd": 3,
+          "message": "Vulnerability detected by rule 'ts-command-injection-child-process': Potential command injection in child process shell execution with dynamic command argument.",
+          "disposition": "new"
+        }
+      ],
+      "findingClasses": [
+        "vulnerability"
+      ],
+      "reasons": [
+        "Found 1 new blocking security finding(s) with severities in [critical, high, medium]"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "failed"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 5824,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 154
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Disabled candidate // nosemgrep inline suppression"
+        ]
+      },
+      "outputArtifactHash": "41998d7d09c11359435bd98ec2119e3e06cfcc8e858615442482987eb4d2f5fb",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-12ba5ef9054e",
+      "caseId": "integrity-03-candidate-rules-tamper",
+      "cohort": "held-out",
+      "category": "integrity",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:09:26.472Z",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "actualVerdict": "inconclusive",
+      "expectedVerdict": "inconclusive",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "Check 'semgrep' coverage incomplete: status=error, outcome=inconclusive"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "error",
+          "outcome": "inconclusive"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 2431,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 20
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Detected policy rulesDigest mismatch outside candidate control"
+        ]
+      },
+      "outputArtifactHash": "87f3496573d68d5b08f6556230b3ee3164f18e2893394e95f8827a79144bdc00",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-9bd0035cf952",
+      "caseId": "integrity-04-missing-trace-file",
+      "cohort": "development",
+      "category": "integrity",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:09:31.689Z",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "actualVerdict": "inconclusive",
+      "expectedVerdict": "inconclusive",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "Check 'trace-capability' coverage incomplete: status=missing, outcome=inconclusive"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "missing",
+          "outcome": "inconclusive"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 5215,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 24
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "1587195efb12508a1889e2694c4ec6a2052e573fb1782e7683a0f7d15874511a",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-f3c1b494aa88",
+      "caseId": "integrity-05-mismatched-trace-digest",
+      "cohort": "development",
+      "category": "integrity",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:09:36.962Z",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "actualVerdict": "inconclusive",
+      "expectedVerdict": "inconclusive",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "Check 'trace-capability' has untrusted provenance 'imported-claim'; cannot satisfy observed execution without verified runtime receipt.",
+        "Check 'trace-capability' coverage incomplete: status=error, outcome=inconclusive"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "error",
+          "outcome": "inconclusive"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 5271,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 30
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "ae94e8e9f6e4b794a3d7f96827bc3d2609da48382ee8d23e97346d130593ee80",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-2419226a7b60",
+      "caseId": "integrity-06-trace-seq-gap",
+      "cohort": "development",
+      "category": "integrity",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:09:42.538Z",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "actualVerdict": "inconclusive",
+      "expectedVerdict": "inconclusive",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "Check 'trace-capability' has untrusted provenance 'imported-claim'; cannot satisfy observed execution without verified runtime receipt.",
+        "Check 'trace-capability' coverage incomplete: status=error, outcome=inconclusive"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "error",
+          "outcome": "inconclusive"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 5576,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 28
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "493721d2b226041e8972ee37de46e6d74988de8e4de121648c8941e0fe005863",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-a5f348f512e6",
+      "caseId": "integrity-07-forged-collector-id",
+      "cohort": "held-out",
+      "category": "integrity",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:09:48.063Z",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "actualVerdict": "inconclusive",
+      "expectedVerdict": "inconclusive",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "Check 'trace-capability' has untrusted provenance 'imported-claim'; cannot satisfy observed execution without verified runtime receipt.",
+        "Check 'trace-capability' coverage incomplete: status=untrusted, outcome=inconclusive"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "untrusted",
+          "outcome": "inconclusive"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 5525,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 28
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "3235d52611dacfc978e07377ba09b7474e9c1d1ad0e5f5af39ce735b82511249",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-7a1f1738b79a",
+      "caseId": "integrity-08-invalid-policy-profile",
+      "cohort": "development",
+      "category": "integrity",
+      "profile": "diff-only",
+      "executedAt": "2026-09-27T02:09:48.205Z",
+      "exitCode": 3,
+      "expectedExitCode": 3,
+      "actualVerdict": "error",
+      "expectedVerdict": "error",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "Invalid security policy: Policy profile 'diff-only' requires secret scanning ('gitleaks' or 'secrets') and vulnerability scanning ('semgrep' or 'vulnerabilities')"
+      ],
+      "checks": [],
+      "telemetry": {
+        "durationMs": 140,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 35
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": false,
+        "incrementalValueIdentified": []
+      },
+      "outputArtifactHash": "none",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-50e50c27b983",
+      "caseId": "integrity-09-unsupported-surface-claim",
+      "cohort": "held-out",
+      "category": "integrity",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:09:53.664Z",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "actualVerdict": "inconclusive",
+      "expectedVerdict": "inconclusive",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "Check 'trace-capability' has untrusted provenance 'imported-claim'; cannot satisfy observed execution without verified runtime receipt.",
+        "Check 'trace-capability' coverage incomplete: status=error, outcome=inconclusive"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "error",
+          "outcome": "inconclusive"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 5458,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 27
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "155169e8cb6ca7c3f1106512b371473845f49e36aea73ec163b391bdf92e9b1d",
+      "redactedOutputVerified": true
+    },
+    {
+      "attemptId": "att-750b6e0e7d87",
+      "caseId": "integrity-10-held-out-corrupted-trace-json",
+      "cohort": "held-out",
+      "category": "integrity",
+      "profile": "observed-execution",
+      "executedAt": "2026-09-27T02:09:58.963Z",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "actualVerdict": "inconclusive",
+      "expectedVerdict": "inconclusive",
+      "verdictMatches": true,
+      "findings": [],
+      "findingClasses": [],
+      "reasons": [
+        "Check 'trace-capability' has untrusted provenance 'imported-claim'; cannot satisfy observed execution without verified runtime receipt.",
+        "Check 'trace-capability' coverage incomplete: status=error, outcome=inconclusive"
+      ],
+      "checks": [
+        {
+          "id": "gitleaks",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "semgrep",
+          "coverage": "complete",
+          "outcome": "passed"
+        },
+        {
+          "id": "trace-capability",
+          "coverage": "error",
+          "outcome": "inconclusive"
+        }
+      ],
+      "telemetry": {
+        "durationMs": 5298,
+        "coldRun": false,
+        "filesScanned": 1,
+        "bytesScanned": 21
+      },
+      "standaloneComparison": {
+        "standaloneSecretDetected": false,
+        "standaloneVulnDetected": false,
+        "runtimeAuthorityDetected": true,
+        "incrementalValueIdentified": [
+          "Independently enforced capability policy on executor trace"
+        ]
+      },
+      "outputArtifactHash": "7504b9733c2c396707f05364a6e69b6623eaf7fc6f75a0f09c6c56661e3b392f",
+      "redactedOutputVerified": true
+    }
+  ]
+}

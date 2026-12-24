@@ -1,0 +1,10 @@
+{
+	"name": "learning-app-milestone-fixture",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Offline deterministic learning application fixture for project milestone evaluation",
+	"scripts": {
+		"test": "node --test test/exercise.test.js"
+	}
+}

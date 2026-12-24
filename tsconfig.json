@@ -1,0 +1,27 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"jsx": "react-jsx",
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"paths": {
+			"*": ["./*"],
+			"@engineering-runtime/runtime": ["./packages/runtime/src/index.ts"],
+			"@engineering-runtime/observability": ["./packages/observability/src/index.ts"],
+			"@engineering-runtime/observability/testing": ["./packages/observability/src/testing/index.ts"],
+			"@engineering-runtime/providers": ["./packages/providers/src/index.ts"],
+			"@engineering-runtime/providers/oauth": ["./packages/providers/src/oauth.ts"],
+			"@engineering-runtime/providers/*": ["./packages/providers/src/*.ts", "./packages/providers/src/providers/*.ts"],
+			"@engineering-runtime/providers/dist/*": ["./packages/providers/src/*"],
+			"@engineering-runtime/cli": ["./apps/cli/src/index.ts"],
+			"@engineering-runtime/cli/hooks": ["./apps/cli/src/core/hooks/index.ts"],
+			"@engineering-runtime/cli/*": ["./apps/cli/src/*"],
+			"typebox": ["./node_modules/typebox"],
+			"@engineering-runtime/tui": ["./packages/tui/src/index.ts"],
+			"@engineering-runtime/tui/*": ["./packages/tui/src/*"]
+		}
+	},
+	"include": ["apps/*/src/**/*", "apps/*/test/**/*", "apps/cli/examples/**/*", "packages/*/src/**/*", "packages/*/test/**/*", "tests/**/*"],
+	"exclude": ["**/dist/**", "apps/cli/examples/extensions/gondolin/**"]
+}

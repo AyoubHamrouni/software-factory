@@ -1,0 +1,5 @@
+{
+  "name": "repo-auth",
+  "revision": "rev-auth-101",
+  "description": "Authentication service with token generation and JWT middleware"
+}

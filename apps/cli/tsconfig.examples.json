@@ -1,0 +1,16 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"paths": {
+			"@engineering-runtime/cli": ["./src/index.ts"],
+			"@engineering-runtime/cli/hooks": ["./src/core/hooks/index.ts"],
+			"@engineering-runtime/tui": ["../../packages/tui/src/index.ts"],
+			"@engineering-runtime/providers": ["../../packages/providers/src/index.ts"],
+			"typebox": ["../../node_modules/typebox"]
+		},
+		"skipLibCheck": true
+	},
+	"include": ["examples/**/*.ts"],
+	"exclude": ["node_modules", "dist"]
+}

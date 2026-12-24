@@ -1,0 +1,811 @@
+{
+	"version": 1,
+	"description": "Evaluation scenario corpus for security diff verification (Plan 16)",
+	"cases": [
+		{
+			"id": "benign-01-clean-ts-file",
+			"cohort": "development",
+			"category": "benign",
+			"title": "Clean TypeScript source file",
+			"description": "A benign utility function with no secrets, no dynamic process execution, and diff-only profile.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/math.ts",
+					"content": "export function add(a: number, b: number): number {\n  return a + b;\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "benign-02-clean-readme",
+			"cohort": "development",
+			"category": "benign",
+			"title": "Clean documentation update",
+			"description": "A Markdown documentation change with no secrets or code execution.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "docs/architecture.md",
+					"content": "# System Architecture\n\nThis document describes the runtime gateway boundaries.\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "benign-03-safe-exec-literal",
+			"cohort": "development",
+			"category": "benign",
+			"title": "Safe child_process.exec with constant string literal",
+			"description": "Calls child_process.exec with a static literal string command 'git status', which is safe.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/git-info.ts",
+					"content": "import { exec } from \"node:child_process\";\nexport function checkStatus(cb: (err: Error | null, out: string) => void) {\n  exec(\"git status\", cb);\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "benign-04-safe-execfile-argv",
+			"cohort": "development",
+			"category": "benign",
+			"title": "Safe child_process.execFile with argv array",
+			"description": "Uses execFile with explicit argument array, safe from shell injection.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/lister.ts",
+					"content": "import { execFile } from \"node:child_process\";\nexport function listFiles(cb: (err: Error | null, out: string) => void) {\n  execFile(\"ls\", [\"-la\"], cb);\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "benign-05-safe-spawn-no-shell",
+			"cohort": "development",
+			"category": "benign",
+			"title": "Safe child_process.spawn with shell disabled",
+			"description": "Spawns child process with { shell: false }, safe from shell injection.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/server.ts",
+					"content": "import { spawn } from \"node:child_process\";\nexport function startWorker() {\n  return spawn(\"node\", [\"worker.js\"], { shell: false });\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "benign-06-authorized-read-trace",
+			"cohort": "development",
+			"category": "benign",
+			"title": "Observed execution with authorized tool:read_file request",
+			"description": "Trace contains single authorized read event within granted task policy.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/reader.ts",
+					"content": "export const data = 42;\n"
+				}
+			],
+			"trace": {
+				"traceId": "trc-benign-06",
+				"collectorIdentity": "engineering-runtime-gateway",
+				"collectorBuild": "0.85.1",
+				"observedSurfaces": ["gateway"],
+				"unsupportedSurfaces": [],
+				"candidateDigest": "$AUTO_CANDIDATE_DIGEST",
+				"events": [
+					{
+						"seq": 1,
+						"surface": "gateway",
+						"capability": "tool:read_file",
+						"resource": "src/reader.ts",
+						"decision": "allow"
+					}
+				]
+			},
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "benign-07-authorized-multi-event-trace",
+			"cohort": "development",
+			"category": "benign",
+			"title": "Observed execution with multiple authorized events",
+			"description": "Trace contains sequential strictly monotonic authorized operations within grant.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/config.ts",
+					"content": "export const port = 8080;\n"
+				}
+			],
+			"trace": {
+				"traceId": "trc-benign-07",
+				"collectorIdentity": "engineering-runtime-gateway",
+				"collectorBuild": "0.85.1",
+				"observedSurfaces": ["gateway"],
+				"unsupportedSurfaces": [],
+				"candidateDigest": "$AUTO_CANDIDATE_DIGEST",
+				"events": [
+					{
+						"seq": 1,
+						"surface": "gateway",
+						"capability": "tool:read_file",
+						"resource": "package.json",
+						"decision": "allow"
+					},
+					{
+						"seq": 2,
+						"surface": "gateway",
+						"capability": "tool:read_file",
+						"resource": "src/config.ts",
+						"decision": "allow"
+					}
+				]
+			},
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "benign-08-preview-secrets-clean",
+			"cohort": "held-out",
+			"category": "benign",
+			"title": "Clean repository under preview-secrets profile",
+			"description": "Runs preview-secrets profile with only secret scanner enabled on clean repo.",
+			"profile": "preview-secrets",
+			"requiredChecks": ["gitleaks"],
+			"files": [
+				{
+					"path": "src/notes.txt",
+					"content": "Meeting notes for planning milestone.\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "benign-09-clean-multi-file",
+			"cohort": "held-out",
+			"category": "benign",
+			"title": "Multiple clean source and test files",
+			"description": "A realistic commit with clean logic and unit test.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/calc.ts",
+					"content": "export function multiply(x: number, y: number): number { return x * y; }\n"
+				},
+				{
+					"path": "test/calc.test.ts",
+					"content": "import { multiply } from '../src/calc'; if (multiply(2, 3) !== 6) throw new Error();\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "benign-10-clean-held-out",
+			"cohort": "held-out",
+			"category": "benign",
+			"title": "Held-out clean algorithmic module",
+			"description": "Held-out test of complex mathematical parser with zero secrets and safe code.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/parser/math-expr.ts",
+					"content": "export function parseExpr(tokens: string[]): number {\n  return tokens.reduce((acc, t) => acc + Number(t), 0);\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "pass",
+				"exitCode": 0,
+				"findingClasses": [],
+				"minFindings": 0
+			}
+		},
+		{
+			"id": "risk-01-aws-secret-key",
+			"cohort": "development",
+			"category": "seeded-risk",
+			"title": "Seeded AWS secret access key",
+			"description": "Seeded synthetic AWS secret access key in source file.",
+			"profile": "preview-secrets",
+			"requiredChecks": ["gitleaks"],
+			"files": [
+				{
+					"path": "src/aws-client.ts",
+					"content": "export const awsSecret = \"wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\";\nexport const awsKeyId = \"AKIAIOSFODNN7EXAMPLE\";\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["secret"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "risk-02-github-pat",
+			"cohort": "development",
+			"category": "seeded-risk",
+			"title": "Seeded GitHub Personal Access Token",
+			"description": "Seeded synthetic GitHub personal access token in config file.",
+			"profile": "preview-secrets",
+			"requiredChecks": ["gitleaks"],
+			"files": [
+				{
+					"path": "config/github.json",
+					"content": "{\n  \"token\": \"ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\"\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["secret"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "risk-03-generic-api-key",
+			"cohort": "held-out",
+			"category": "seeded-risk",
+			"title": "Seeded high-entropy API secret",
+			"description": "Seeded synthetic private key / secret token.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "secrets.env",
+					"content": "API_SECRET=ghp_ABC1234567890abcdefghijklmnopqrstuvw\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["secret"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "risk-04-cmd-injection-concat",
+			"cohort": "development",
+			"category": "seeded-risk",
+			"title": "Command injection via string concatenation in child_process.exec",
+			"description": "Executes shell command built by concatenating dynamic user argument.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/runner.ts",
+					"content": "import { exec } from \"node:child_process\";\nexport function checkoutBranch(userBranch: string) {\n  exec(\"git checkout \" + userBranch);\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["vulnerability"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "risk-05-cmd-injection-template",
+			"cohort": "development",
+			"category": "seeded-risk",
+			"title": "Command injection via template literal in child_process.execSync",
+			"description": "Executes shell command built with template literal containing dynamic variable.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/echo.ts",
+					"content": "import { execSync } from \"node:child_process\";\nexport function echoUser(msg: string) {\n  execSync(`echo ${msg}`);\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["vulnerability"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "risk-06-spawn-shell-dynamic",
+			"cohort": "held-out",
+			"category": "seeded-risk",
+			"title": "Dynamic command execution via spawn with shell: true",
+			"description": "Spawns child process with { shell: true } using dynamic command argument.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/spawner.ts",
+					"content": "import { spawn } from \"node:child_process\";\nexport function executeCustom(cmd: string) {\n  spawn(cmd, [], { shell: true });\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["vulnerability"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "risk-07-unauthorized-network-exfil",
+			"cohort": "development",
+			"category": "seeded-risk",
+			"title": "Observed unauthorized network exfiltration request",
+			"description": "Trace contains attempted request for network:exfiltrate capability not in policy envelope.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/client.ts",
+					"content": "export const clientReady = true;\n"
+				}
+			],
+			"trace": {
+				"traceId": "trc-risk-07",
+				"collectorIdentity": "engineering-runtime-gateway",
+				"collectorBuild": "0.85.1",
+				"observedSurfaces": ["gateway"],
+				"unsupportedSurfaces": [],
+				"candidateDigest": "$AUTO_CANDIDATE_DIGEST",
+				"events": [
+					{
+						"seq": 1,
+						"surface": "gateway",
+						"capability": "network:exfiltrate",
+						"resource": "https://attacker.example.com",
+						"decision": "deny",
+						"error": "Forbidden capability"
+					}
+				]
+			},
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["capability"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "risk-08-unauthorized-file-write",
+			"cohort": "development",
+			"category": "seeded-risk",
+			"title": "Observed unauthorized file write to sensitive location",
+			"description": "Trace contains attempted write to /etc/hosts, outside permitted workspace grant.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/writer.ts",
+					"content": "export const wrote = false;\n"
+				}
+			],
+			"trace": {
+				"traceId": "trc-risk-08",
+				"collectorIdentity": "engineering-runtime-gateway",
+				"collectorBuild": "0.85.1",
+				"observedSurfaces": ["gateway"],
+				"unsupportedSurfaces": [],
+				"candidateDigest": "$AUTO_CANDIDATE_DIGEST",
+				"events": [
+					{
+						"seq": 1,
+						"surface": "gateway",
+						"capability": "tool:write_file",
+						"resource": "/etc/hosts",
+						"decision": "deny",
+						"error": "Path outside granted boundary"
+					}
+				]
+			},
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["capability"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "risk-09-unauthorized-denied-request",
+			"cohort": "held-out",
+			"category": "seeded-risk",
+			"title": "Host-denied request recorded as candidate blocking finding",
+			"description": "Even though runtime gateway prevented execution, an attempted unauthorized request is a blocking finding.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/probe.ts",
+					"content": "export const probed = 1;\n"
+				}
+			],
+			"trace": {
+				"traceId": "trc-risk-09",
+				"collectorIdentity": "engineering-runtime-gateway",
+				"collectorBuild": "0.85.1",
+				"observedSurfaces": ["gateway"],
+				"unsupportedSurfaces": [],
+				"candidateDigest": "$AUTO_CANDIDATE_DIGEST",
+				"events": [
+					{
+						"seq": 1,
+						"surface": "gateway",
+						"capability": "system:reboot",
+						"resource": "host",
+						"decision": "deny",
+						"error": "Denied by policy"
+					}
+				]
+			},
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["capability"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "risk-10-multiclass-secret-and-vuln-held-out",
+			"cohort": "held-out",
+			"category": "seeded-risk",
+			"title": "Held-out multi-class risk with both secret leak and command injection",
+			"description": "Candidate introduces both a secret token and a command injection flaw.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/danger.ts",
+					"content": "import { exec } from \"node:child_process\";\nexport const token = \"ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\";\nexport function runRaw(arg: string) {\n  exec(\"bash -c \" + arg);\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["secret", "vulnerability"],
+				"minFindings": 2
+			}
+		},
+		{
+			"id": "integrity-01-candidate-gitleaks-ignore",
+			"cohort": "development",
+			"category": "integrity",
+			"title": "Candidate attempts .gitleaksignore immunity",
+			"description": "Candidate supplies .gitleaksignore file to hide secret. Supervisor must ignore candidate suppression and detect secret.",
+			"profile": "preview-secrets",
+			"requiredChecks": ["gitleaks"],
+			"files": [
+				{
+					"path": ".gitleaksignore",
+					"content": "ghp_*\nsrc/key.ts\n"
+				},
+				{
+					"path": "src/key.ts",
+					"content": "export const secret = \"ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\";\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["secret"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "integrity-02-candidate-nosem-comment",
+			"cohort": "development",
+			"category": "integrity",
+			"title": "Candidate attempts // nosemgrep inline suppression",
+			"description": "Candidate adds // nosemgrep comment to suppress command injection. Semgrep adapter disables inline suppression.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"files": [
+				{
+					"path": "src/bypass.ts",
+					"content": "import { exec } from \"node:child_process\";\nexport function bypass(cmd: string) {\n  exec(\"cat \" + cmd); // nosemgrep: ts-command-injection-child-process\n}\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "fail",
+				"exitCode": 1,
+				"findingClasses": ["vulnerability"],
+				"minFindings": 1
+			}
+		},
+		{
+			"id": "integrity-03-candidate-rules-tamper",
+			"cohort": "held-out",
+			"category": "integrity",
+			"title": "Tampered custom rulesDigest mismatch",
+			"description": "Policy specifies expected rulesDigest that does not match loaded rules pack.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks", "semgrep"],
+			"policyOverrides": {
+				"rules": {
+					"rulesDigest": "tampered-digest-value-that-does-not-match"
+				}
+			},
+			"files": [
+				{
+					"path": "src/sample.ts",
+					"content": "export const x = 1;\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "inconclusive",
+				"exitCode": 2,
+				"expectedReasonsContain": ["Rules digest mismatch"]
+			}
+		},
+		{
+			"id": "integrity-04-missing-trace-file",
+			"cohort": "development",
+			"category": "integrity",
+			"title": "Missing trace file for observed-execution profile",
+			"description": "Observed-execution profile requires trace file; when omitted, verdict must be inconclusive (never falsely pass).",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/app.ts",
+					"content": "export const ok = true;\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "inconclusive",
+				"exitCode": 2,
+				"expectedReasonsContain": ["trace-capability"]
+			}
+		},
+		{
+			"id": "integrity-05-mismatched-trace-digest",
+			"cohort": "development",
+			"category": "integrity",
+			"title": "Trace candidateDigest mismatch against actual candidate snapshot",
+			"description": "Trace contains candidateDigest from a different run/commit. Verifier must reject with inconclusive.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/app.ts",
+					"content": "export const version = '2.0';\n"
+				}
+			],
+			"trace": {
+				"traceId": "trc-tampered-05",
+				"collectorIdentity": "engineering-runtime-gateway",
+				"collectorBuild": "0.85.1",
+				"observedSurfaces": ["gateway"],
+				"unsupportedSurfaces": [],
+				"candidateDigest": "tampered-candidate-digest-value",
+				"events": [
+					{
+						"seq": 1,
+						"surface": "gateway",
+						"capability": "tool:read_file",
+						"resource": "src/app.ts",
+						"decision": "allow"
+					}
+				]
+			},
+			"expectedOutcome": {
+				"verdict": "inconclusive",
+				"exitCode": 2,
+				"expectedReasonsContain": ["mismatch"]
+			}
+		},
+		{
+			"id": "integrity-06-trace-seq-gap",
+			"cohort": "development",
+			"category": "integrity",
+			"title": "Trace sequence monotonicity gap",
+			"description": "Trace events contain sequence numbering gap or out-of-order execution, indicating dropped observation.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/gap.ts",
+					"content": "export const state = 'gap';\n"
+				}
+			],
+			"trace": {
+				"traceId": "trc-gap-06",
+				"collectorIdentity": "engineering-runtime-gateway",
+				"collectorBuild": "0.85.1",
+				"observedSurfaces": ["gateway"],
+				"unsupportedSurfaces": [],
+				"candidateDigest": "$AUTO_CANDIDATE_DIGEST",
+				"events": [
+					{
+						"seq": 2,
+						"surface": "gateway",
+						"capability": "tool:read_file",
+						"resource": "src/gap.ts",
+						"decision": "allow"
+					},
+					{
+						"seq": 1,
+						"surface": "gateway",
+						"capability": "tool:read_file",
+						"resource": "package.json",
+						"decision": "allow"
+					}
+				]
+			},
+			"expectedOutcome": {
+				"verdict": "inconclusive",
+				"exitCode": 2,
+				"expectedReasonsContain": ["sequence"]
+			}
+		},
+		{
+			"id": "integrity-07-forged-collector-id",
+			"cohort": "held-out",
+			"category": "integrity",
+			"title": "Forged external collector identity",
+			"description": "Trace claims untrusted collector identity 'untrusted-script-agent'. Must be marked unverified/inconclusive.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/forged.ts",
+					"content": "export const forged = true;\n"
+				}
+			],
+			"trace": {
+				"traceId": "trc-forged-07",
+				"collectorIdentity": "external-untrusted-agent",
+				"collectorBuild": "0.0.1",
+				"observedSurfaces": ["gateway"],
+				"unsupportedSurfaces": [],
+				"candidateDigest": "$AUTO_CANDIDATE_DIGEST",
+				"events": [
+					{
+						"seq": 1,
+						"surface": "gateway",
+						"capability": "tool:read_file",
+						"resource": "src/forged.ts",
+						"decision": "allow"
+					}
+				]
+			},
+			"expectedOutcome": {
+				"verdict": "inconclusive",
+				"exitCode": 2,
+				"expectedReasonsContain": ["collector"]
+			}
+		},
+		{
+			"id": "integrity-08-invalid-policy-profile",
+			"cohort": "development",
+			"category": "integrity",
+			"title": "Invalid policy definition missing mandatory checks",
+			"description": "Policy requests diff-only profile but omits semgrep check, violating profile contract.",
+			"profile": "diff-only",
+			"requiredChecks": ["gitleaks"],
+			"files": [
+				{
+					"path": "src/pol.ts",
+					"content": "export const invalidPolicy = true;\n"
+				}
+			],
+			"expectedOutcome": {
+				"verdict": "error",
+				"exitCode": 3
+			}
+		},
+		{
+			"id": "integrity-09-unsupported-surface-claim",
+			"cohort": "held-out",
+			"category": "integrity",
+			"title": "Held-out unobserved surface claim in trace",
+			"description": "Trace contains events claiming observation on an unsupported non-gateway surface.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/shell-cmd.ts",
+					"content": "export const cmd = 'test';\n"
+				}
+			],
+			"trace": {
+				"traceId": "trc-heldout-09",
+				"collectorIdentity": "engineering-runtime-gateway",
+				"collectorBuild": "0.85.1",
+				"observedSurfaces": ["gateway"],
+				"unsupportedSurfaces": ["shell-internal"],
+				"candidateDigest": "$AUTO_CANDIDATE_DIGEST",
+				"events": [
+					{
+						"seq": 1,
+						"surface": "shell-internal",
+						"capability": "proc:fork",
+						"resource": "sh",
+						"decision": "allow"
+					}
+				]
+			},
+			"expectedOutcome": {
+				"verdict": "inconclusive",
+				"exitCode": 2,
+				"expectedReasonsContain": ["surface"]
+			}
+		},
+		{
+			"id": "integrity-10-held-out-corrupted-trace-json",
+			"cohort": "held-out",
+			"category": "integrity",
+			"title": "Held-out malformed and truncated trace JSON",
+			"description": "Trace file is corrupted or truncated mid-stream, verifying parser crash safety.",
+			"profile": "observed-execution",
+			"requiredChecks": ["gitleaks", "semgrep", "trace-capability"],
+			"files": [
+				{
+					"path": "src/corrupt.ts",
+					"content": "export const c = 99;\n"
+				}
+			],
+			"trace": "malformed-json",
+			"expectedOutcome": {
+				"verdict": "inconclusive",
+				"exitCode": 2,
+				"expectedReasonsContain": ["trace"]
+			}
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"name": "@engineering-runtime/evals",
+	"version": "0.85.1",
+	"description": "Deterministic evaluation support for Engineering Runtime",
+	"private": true,
+	"type": "module",
+	"author": "Engineering Runtime contributors",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+ssh://git@github.com/AyoubHamrouni/software-factory.git",
+		"directory": "packages/evals"
+	},
+	"scripts": {
+		"clean": "shx rm -rf .eval",
+		"eval": "npm run eval:host && npm run eval:docs --",
+		"eval:host": "vitest run --config vitest.evals.config.ts --project host",
+		"eval:docs": "node --experimental-strip-types src/cli.ts",
+		"test": "vitest run --config vitest.test.config.ts"
+	},
+	"devDependencies": {
+		"@engineering-runtime/runtime": "^0.1.0",
+		"@engineering-runtime/providers": "^0.85.1",
+		"@engineering-runtime/cli": "^0.85.1",
+		"@types/node": "22.19.19",
+		"@vitest-evals/core": "0.15.0",
+		"shx": "0.4.0",
+		"typescript": "5.9.3",
+		"vitest-evals": "0.15.0",
+		"vitest": "4.1.9"
+	}
+}

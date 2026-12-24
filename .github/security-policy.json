@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "profile": "diff-only",
+  "requiredChecks": [
+    "gitleaks",
+    "semgrep"
+  ],
+  "blockingSeverities": [
+    "critical",
+    "high",
+    "medium"
+  ],
+  "limits": {
+    "maxChangedPaths": 10000,
+    "maxFileSizeBytes": 10485760,
+    "maxCapturedContentBytes": 104857600,
+    "maxScannerTimeoutSeconds": 60,
+    "maxTotalTimeoutSeconds": 120,
+    "maxOutputBytes": 2097152
+  },
+  "rules": {
+    "expectedScannerVersions": {
+      "gitleaks": "8.24.0",
+      "semgrep": "1.164.0"
+    }
+  },
+  "exclusions": {
+    "paths": [],
+    "ruleIds": []
+  }
+}

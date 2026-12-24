@@ -1,0 +1,13 @@
+#!/bin/sh
+
+if ! node scripts/check-lockfile-commit.mjs; then
+	exit 1
+fi
+
+echo "Running formatting, linting, and type checking..."
+if ! npm run check; then
+	echo "Checks failed. Please fix the errors before committing."
+	exit 1
+fi
+
+echo "All pre-commit checks passed."

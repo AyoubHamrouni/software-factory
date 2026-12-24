@@ -1,0 +1,28 @@
+{
+  "action": "completed",
+  "check_run": {
+    "id": 556677889,
+    "name": "build-and-test",
+    "head_sha": "a1b2c3d4e5f67890abcdef1234567890abcdef12",
+    "status": "completed",
+    "conclusion": "failure",
+    "html_url": "https://github.com/engineering-runtime/repo/actions/runs/556677889",
+    "output": {
+      "title": "Build failed",
+      "summary": "2 unit tests failed in runtime test suite"
+    },
+    "check_suite": {
+      "id": 112233445,
+      "head_branch": "feat/api-layer"
+    }
+  },
+  "repository": {
+    "full_name": "engineering-runtime/repo",
+    "name": "repo",
+    "default_branch": "main",
+    "html_url": "https://github.com/engineering-runtime/repo"
+  },
+  "sender": {
+    "login": "github-actions[bot]"
+  }
+}

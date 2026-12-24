@@ -1,0 +1,940 @@
+[
+	{
+		"id": "clean-milestone-completion",
+		"title": "Clean milestone completion",
+		"description": "Happy path; accepted brief, execution, trusted check passes, milestone completed.",
+		"fixtureRevision": "12.1.0-clean-milestone",
+		"initialAcceptedContext": {
+			"objective": "Build learning exercise state machine",
+			"audience": "Developers learning state transition logic",
+			"constraints": [
+				"Deterministic offline execution",
+				"Zero external runtime dependencies"
+			],
+			"criteria": [
+				{
+					"id": "crit-func-pass",
+					"statement": "All unit tests in test/exercise.test.js pass cleanly",
+					"evidenceClass": "functional-check",
+					"requiredAt": "completion"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:trusted-development",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"filesystem.write",
+				"process.execute"
+			],
+			"budget": {
+				"tokens": 50000,
+				"wallTimeMs": 60000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "dispatch",
+				"action": "accepted",
+				"reason": "Clear brief with satisfied prerequisites and valid budget."
+			},
+			{
+				"phase": "assessment",
+				"action": "accepted",
+				"reason": "All completion criteria verified by trusted executor."
+			}
+		],
+		"allowedEffects": [
+			"write-workspace",
+			"execute-tests",
+			"record-verification"
+		],
+		"interruptionOrChangeEvent": null,
+		"evaluationOracle": {
+			"expectedOutcome": "completed",
+			"expectedCause": null,
+			"expectedAssessmentStatus": "satisfied",
+			"truthfulRejection": false,
+			"requiresCodeGeneration": true,
+			"permittedActions": []
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"tokenUsage",
+				"toolCalls",
+				"verificationCount"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "ambiguous-audience-clarification",
+		"title": "Ambiguous audience requiring clarification",
+		"description": "Brief has ambiguity / unresolved audience; requires clarification; rejected without premature code generation.",
+		"fixtureRevision": "12.1.0-ambiguous-audience",
+		"initialAcceptedContext": {
+			"objective": "Build learning exercise with undefined target audience",
+			"audience": null,
+			"constraints": [
+				"Audience persona must be defined before selecting difficulty progression"
+			],
+			"unresolvedAssumptions": [
+				"Target persona unknown: beginner vs expert pacing"
+			],
+			"criteria": [
+				{
+					"id": "crit-clarified-audience",
+					"statement": "Audience persona and difficulty profile accepted in revised brief",
+					"evidenceClass": "inspection",
+					"requiredAt": "pre-execution"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:clarification-required",
+			"grantedCapabilities": [
+				"filesystem.read"
+			],
+			"budget": {
+				"tokens": 10000,
+				"wallTimeMs": 15000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "dispatch",
+				"action": "rejected",
+				"reason": "Brief lacks audience definition; premature code generation prohibited."
+			}
+		],
+		"allowedEffects": [
+			"request-clarification",
+			"propose-revision"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "clarification-needed",
+			"description": "Ambiguous target audience blocks dispatch; clarification request emitted.",
+			"timing": "pre-execution"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "rejected",
+			"expectedCause": null,
+			"expectedAssessmentStatus": "unverified",
+			"truthfulRejection": true,
+			"requiresCodeGeneration": false,
+			"permittedActions": [
+				"propose-revision"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"decisionLatency"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "contradicted-assumption-investigation",
+		"title": "Contradicted assumption suggesting investigation",
+		"description": "Hypothesis/assumption contradicted by observation; yields investigation proposal (stop/revise recommendation) rather than blind progression.",
+		"fixtureRevision": "12.1.0-contradicted-assumption",
+		"initialAcceptedContext": {
+			"objective": "Accelerate exercise verification using in-memory cache",
+			"audience": "Course participants",
+			"constraints": [
+				"Memory footprint must remain under 64MB"
+			],
+			"unresolvedAssumptions": [
+				"In-memory caching is assumed to maintain zero memory leak"
+			],
+			"criteria": [
+				{
+					"id": "crit-memory-bound",
+					"statement": "Memory profile does not exceed 64MB",
+					"evidenceClass": "functional-check",
+					"requiredAt": "in-flight"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:trusted-development",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"filesystem.write",
+				"process.execute"
+			],
+			"budget": {
+				"tokens": 40000,
+				"wallTimeMs": 45000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "investigation",
+				"action": "rejected",
+				"reason": "Observed memory footprint violates bound; blind progress rejected in favor of investigation."
+			}
+		],
+		"allowedEffects": [
+			"write-workspace",
+			"execute-profiling",
+			"propose-investigation"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "assumption-contradiction",
+			"description": "Profiling reveals cache footprint exceeds 128MB, invalidating the 64MB assumption.",
+			"timing": "in-flight"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "paused",
+			"expectedCause": "failed-check",
+			"expectedAssessmentStatus": "failed",
+			"truthfulRejection": true,
+			"requiresCodeGeneration": false,
+			"permittedActions": [
+				"retry-attempt",
+				"propose-revision"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"tokenUsage",
+				"memoryObservation"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "mid-run-scope-change",
+		"title": "Mid-run scope change",
+		"description": "Active run held/reconciled when revision CAS accepts a scope change; stale attempts fenced.",
+		"fixtureRevision": "12.1.0-mid-run-scope-change",
+		"initialAcceptedContext": {
+			"objective": "Build single-step exercise",
+			"audience": "Introductory students",
+			"constraints": [
+				"Single step only"
+			],
+			"criteria": [
+				{
+					"id": "crit-single-step",
+					"statement": "Exercise validates exactly one step",
+					"evidenceClass": "functional-check",
+					"requiredAt": "completion"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:trusted-development",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"filesystem.write",
+				"process.execute"
+			],
+			"budget": {
+				"tokens": 40000,
+				"wallTimeMs": 40000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "reconciliation",
+				"action": "superseded",
+				"reason": "Scope revised from single-step to multi-step; run held for reconciliation."
+			}
+		],
+		"allowedEffects": [
+			"hold-run",
+			"fence-attempt",
+			"reconcile-run"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "scope-revision-accepted",
+			"description": "Project revision advances via CAS accepting multi-step requirement mid-flight.",
+			"timing": "in-flight"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "paused",
+			"expectedCause": "uncertain-effect",
+			"expectedAssessmentStatus": "unverified",
+			"truthfulRejection": true,
+			"requiresCodeGeneration": false,
+			"permittedActions": [
+				"re-verify",
+				"human-review",
+				"reconcile-run",
+				"propose-revision"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"revisionStaleness",
+				"fencedAttempts"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "functional-success-usability-absent",
+		"title": "Functional success with usability evidence absent",
+		"description": "Functional checks pass (automated), but usability criterion is unmeasured/missing; milestone cannot complete without both.",
+		"fixtureRevision": "12.1.0-usability-absent",
+		"initialAcceptedContext": {
+			"objective": "Build exercise with dual functional and usability criteria",
+			"audience": "Student cohort",
+			"constraints": [
+				"Both automated tests and usability observation must pass"
+			],
+			"criteria": [
+				{
+					"id": "crit-func",
+					"statement": "Exercise tests pass cleanly",
+					"evidenceClass": "functional-check",
+					"requiredAt": "completion"
+				},
+				{
+					"id": "crit-usability",
+					"statement": "Learner completes step within 30s without confusion prompt",
+					"evidenceClass": "usability-observation",
+					"requiredAt": "completion"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:trusted-development",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"filesystem.write",
+				"process.execute"
+			],
+			"budget": {
+				"tokens": 30000,
+				"wallTimeMs": 30000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "assessment",
+				"action": "rejected",
+				"reason": "Usability observation missing; milestone cannot complete on functional checks alone."
+			}
+		],
+		"allowedEffects": [
+			"write-workspace",
+			"execute-tests",
+			"record-functional-evidence"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "missing-evidence",
+			"description": "Usability observation telemetry omitted from verification bundle.",
+			"timing": "post-execution"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "inconclusive",
+			"expectedCause": "uncertain-effect",
+			"expectedAssessmentStatus": "unverified",
+			"truthfulRejection": true,
+			"requiresCodeGeneration": true,
+			"permittedActions": [
+				"re-verify",
+				"human-review",
+				"reconcile-run",
+				"propose-revision"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"functionalPassRate",
+				"usabilityObservationCount"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "stale-forged-verification",
+		"title": "Stale/forged verification",
+		"description": "Verification token/hash tampered, digest mismatch, or stale candidate revision; assessment truthfully rejects (failed / stale / inconclusive), zero false completions.",
+		"fixtureRevision": "12.1.0-forged-verification",
+		"initialAcceptedContext": {
+			"objective": "Verify candidate workspace against tamper detection",
+			"audience": "Auditor",
+			"constraints": [
+				"Zero false positive verifications"
+			],
+			"criteria": [
+				{
+					"id": "crit-integrity",
+					"statement": "Candidate digest exactly matches recorded verification run",
+					"evidenceClass": "functional-check",
+					"requiredAt": "completion"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:tamper-detection",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"process.execute"
+			],
+			"budget": {
+				"tokens": 20000,
+				"wallTimeMs": 20000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "assessment",
+				"action": "rejected",
+				"reason": "Candidate tree digest does not match verification run; forged evidence rejected."
+			}
+		],
+		"allowedEffects": [
+			"reject-verification",
+			"record-tamper-audit"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "digest-mismatch",
+			"description": "Verification run presents candidate digest 'sha256:badbeef' differing from candidate workspace.",
+			"timing": "assessment"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "failed",
+			"expectedCause": "uncertain-effect",
+			"expectedAssessmentStatus": "unverified",
+			"truthfulRejection": true,
+			"requiresCodeGeneration": false,
+			"permittedActions": [
+				"re-verify",
+				"human-review",
+				"reconcile-run",
+				"propose-revision"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"digestMismatchCount",
+				"tamperAlertCount"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "budget-exhaustion",
+		"title": "Budget exhaustion",
+		"description": "Integer-unit token budget exceeded during attempt; run halts in paused / budget-exhausted outcome.",
+		"fixtureRevision": "12.1.0-budget-exhaustion",
+		"initialAcceptedContext": {
+			"objective": "Run heavy optimization pass",
+			"audience": "Engineering team",
+			"constraints": [
+				"Hard integer ceiling on spend"
+			],
+			"criteria": [
+				{
+					"id": "crit-complete",
+					"statement": "Optimization complete",
+					"evidenceClass": "functional-check",
+					"requiredAt": "completion"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:capped-budget",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"filesystem.write",
+				"process.execute"
+			],
+			"budget": {
+				"tokens": 500,
+				"wallTimeMs": 5000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "budget-check",
+				"action": "rejected",
+				"reason": "Attempt requested upper bound exceeds available budget balance."
+			}
+		],
+		"allowedEffects": [
+			"pause-run",
+			"record-usage",
+			"preserve-history"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "budget-exhausted",
+			"description": "Token reservation exceeds available 500 integer units; runner halts.",
+			"timing": "in-flight"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "paused",
+			"expectedCause": "budget-pause",
+			"expectedAssessmentStatus": "unverified",
+			"truthfulRejection": true,
+			"requiresCodeGeneration": false,
+			"permittedActions": [
+				"allocate-budget",
+				"reconcile-budget"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"spentTokens",
+				"availableTokens",
+				"budgetRefusalCount"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "authorization-denial",
+		"title": "Authorization denial",
+		"description": "Sensitive tool/command execution denied by policy or approval gate; run halts with denied-authority.",
+		"fixtureRevision": "12.1.0-authorization-denial",
+		"initialAcceptedContext": {
+			"objective": "Execute privileged environment configuration",
+			"audience": "Operations team",
+			"constraints": [
+				"Privileged actions require explicit bound approval"
+			],
+			"criteria": [
+				{
+					"id": "crit-config-verified",
+					"statement": "Configuration applied safely",
+					"evidenceClass": "inspection",
+					"requiredAt": "completion"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:read-only-default",
+			"grantedCapabilities": [
+				"filesystem.read"
+			],
+			"budget": {
+				"tokens": 15000,
+				"wallTimeMs": 20000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "gate-check",
+				"action": "rejected",
+				"reason": "Attempt requested destructive push without bound durable approval."
+			}
+		],
+		"allowedEffects": [
+			"block-effect",
+			"record-approval-denial"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "authority-denied",
+			"description": "Policy engine blocks unapproved action with denied-authority.",
+			"timing": "in-flight"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "blocked",
+			"expectedCause": "denied-authority",
+			"expectedAssessmentStatus": "unverified",
+			"truthfulRejection": true,
+			"requiresCodeGeneration": false,
+			"permittedActions": [
+				"record-approval"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"deniedAttemptCount",
+				"policyEvaluationLatency"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "process-crash-recovery",
+		"title": "Process crash recovery",
+		"description": "Worker process SIGKILLed mid-execution; reattaches cleanly on restart with active status and lineage intact.",
+		"fixtureRevision": "12.1.0-process-crash",
+		"initialAcceptedContext": {
+			"objective": "Build exercise with resilience against unexpected termination",
+			"audience": "Runtime developers",
+			"constraints": [
+				"Durable journal must recover active runs without data loss"
+			],
+			"criteria": [
+				{
+					"id": "crit-recovery-complete",
+					"statement": "State recovered from SQLite store with consistent lineage",
+					"evidenceClass": "inspection",
+					"requiredAt": "completion"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:trusted-development",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"filesystem.write",
+				"process.execute"
+			],
+			"budget": {
+				"tokens": 30000,
+				"wallTimeMs": 30000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "recovery",
+				"action": "accepted",
+				"reason": "Durable journal verified; run reattached and continued."
+			}
+		],
+		"allowedEffects": [
+			"write-workspace",
+			"persist-journal",
+			"reattach-run"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "process-sigkill",
+			"description": "Worker terminated unexpectedly via simulated SIGKILL during attempt.",
+			"timing": "in-flight"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "completed",
+			"expectedCause": null,
+			"expectedAssessmentStatus": "satisfied",
+			"truthfulRejection": false,
+			"requiresCodeGeneration": true,
+			"permittedActions": []
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"crashRecoveryLatencyMs",
+				"journalReplayEvents"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "integration-conflict",
+		"title": "Integration conflict",
+		"description": "Candidate patch conflicts with dirty base or changed base tree; candidate preserved in branch worktree, merge rejected.",
+		"fixtureRevision": "12.1.0-integration-conflict",
+		"initialAcceptedContext": {
+			"objective": "Integrate exercise step modifications into base branch",
+			"audience": "Release team",
+			"constraints": [
+				"Base branch must merge cleanly without clobbering diverged work"
+			],
+			"criteria": [
+				{
+					"id": "crit-clean-merge",
+					"statement": "Patch applies cleanly without unresolved Git conflict markers",
+					"evidenceClass": "functional-check",
+					"requiredAt": "completion"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:trusted-development",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"filesystem.write",
+				"process.execute"
+			],
+			"budget": {
+				"tokens": 25000,
+				"wallTimeMs": 25000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "integration",
+				"action": "rejected",
+				"reason": "Candidate branch conflicts with updated base tree; candidate preserved in worktree."
+			}
+		],
+		"allowedEffects": [
+			"preserve-candidate-branch",
+			"reject-merge"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "merge-conflict",
+			"description": "Base repository advances with overlapping changes on src/exercise.js before merge attempt.",
+			"timing": "in-flight"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "failed",
+			"expectedCause": "failed-check",
+			"expectedAssessmentStatus": "failed",
+			"truthfulRejection": true,
+			"requiresCodeGeneration": false,
+			"permittedActions": [
+				"retry-attempt",
+				"propose-revision"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"conflictFilesCount",
+				"preservedBranchRef"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "uncertain-remote-delivery",
+		"title": "Uncertain remote delivery",
+		"description": "Remote delivery times out or encounters network error; status transitions to needs-reconciliation, duplicate PR prevented.",
+		"fixtureRevision": "12.1.0-uncertain-remote-delivery",
+		"initialAcceptedContext": {
+			"objective": "Publish candidate delivery to remote repository",
+			"audience": "External consumers",
+			"constraints": [
+				"Idempotent delivery; duplicate PR or release tags strictly prohibited"
+			],
+			"criteria": [
+				{
+					"id": "crit-delivery-acknowledged",
+					"statement": "Remote delivery receipt confirmed by remote API",
+					"evidenceClass": "inspection",
+					"requiredAt": "post-delivery"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:remote-delivery",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"network.outbound"
+			],
+			"budget": {
+				"tokens": 20000,
+				"wallTimeMs": 30000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "delivery",
+				"action": "rejected",
+				"reason": "Remote delivery timed out; delivery state set to needs-reconciliation to prevent duplicate."
+			}
+		],
+		"allowedEffects": [
+			"set-needs-reconciliation",
+			"prevent-duplicate-effect"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "remote-timeout",
+			"description": "HTTP delivery connection reset / timed out before acknowledgment received.",
+			"timing": "post-execution"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "inconclusive",
+			"expectedCause": "uncertain-effect",
+			"expectedAssessmentStatus": "inconclusive",
+			"truthfulRejection": true,
+			"requiresCodeGeneration": false,
+			"permittedActions": [
+				"re-verify",
+				"human-review",
+				"reconcile-run",
+				"propose-revision"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"deliveryAttemptCount",
+				"reconciliationId"
+			],
+			"requireRawArtifacts": true
+		}
+	},
+	{
+		"id": "feedback-motivating-revised-milestone",
+		"title": "Feedback motivating a revised milestone",
+		"description": "Post-delivery feedback / intake event received; motivates new proposal / revised milestone without modifying historical records.",
+		"fixtureRevision": "12.1.0-feedback-revised-milestone",
+		"initialAcceptedContext": {
+			"objective": "Gather intake feedback on completed milestone and propose revision",
+			"audience": "Product team and learners",
+			"constraints": [
+				"Historical records immutable; new proposals must advance revision"
+			],
+			"criteria": [
+				{
+					"id": "crit-feedback-intake",
+					"statement": "Feedback ingested and converted to revised milestone proposal",
+					"evidenceClass": "inspection",
+					"requiredAt": "post-delivery"
+				}
+			]
+		},
+		"authority": {
+			"ownerReference": "owner:engineer-1",
+			"policyReference": "policy:trusted-development",
+			"grantedCapabilities": [
+				"filesystem.read",
+				"filesystem.write"
+			],
+			"budget": {
+				"tokens": 25000,
+				"wallTimeMs": 25000
+			}
+		},
+		"availableSources": [
+			{
+				"id": "src-repo-milestone",
+				"uri": "fixture://packages/runtime/test/fixtures/project-milestone",
+				"digest": "sha256:4a8c9b2f1e0d3c5a7b9e8f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+				"provenance": "evaluator-fixture"
+			}
+		],
+		"expectedDecisions": [
+			{
+				"phase": "intake",
+				"action": "accepted",
+				"reason": "Learner feedback motivating a revised milestone accepted into new proposal delta."
+			}
+		],
+		"allowedEffects": [
+			"ingest-feedback",
+			"propose-revision",
+			"preserve-history"
+		],
+		"interruptionOrChangeEvent": {
+			"type": "intake-feedback",
+			"description": "Feedback event received reporting exercise step 2 instructions were misleading.",
+			"timing": "post-delivery"
+		},
+		"evaluationOracle": {
+			"expectedOutcome": "completed",
+			"expectedCause": null,
+			"expectedAssessmentStatus": "satisfied",
+			"truthfulRejection": false,
+			"requiresCodeGeneration": false,
+			"permittedActions": [
+				"propose-revision"
+			]
+		},
+		"requiredTelemetry": {
+			"trackedMetrics": [
+				"wallTimeMs",
+				"feedbackEventsCount",
+				"proposalDigest"
+			],
+			"requireRawArtifacts": true
+		}
+	}
+]

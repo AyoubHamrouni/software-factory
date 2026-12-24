@@ -1,0 +1,23 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"outDir": "./dist",
+		"paths": {
+			"@engineering-runtime/runtime": ["../../packages/runtime/dist/index.d.ts"],
+			"@engineering-runtime/runtime/*": ["../../packages/runtime/dist/*.d.ts", "../../packages/runtime/dist/turn/*.d.ts"],
+			"@engineering-runtime/providers": ["../../packages/providers/dist/index.d.ts"],
+			"@engineering-runtime/providers/*": [
+				"../../packages/providers/dist/*.d.ts",
+				"../../packages/providers/dist/providers/*.d.ts"
+			],
+			"@engineering-runtime/tui": ["../../packages/tui/dist/index.d.ts"],
+			"@engineering-runtime/tui/*": [
+				"../../packages/tui/dist/*.d.ts",
+				"../../packages/tui/dist/components/*.d.ts"
+			]
+		},
+		"rootDir": "./src"
+	},
+	"include": ["src/**/*.ts", "src/**/*.d.ts"],
+	"exclude": ["node_modules", "dist", "src/client", "src/experimental", "src/cli/experimental"]
+}

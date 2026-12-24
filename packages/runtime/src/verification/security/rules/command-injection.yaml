@@ -1,0 +1,33 @@
+rules:
+  - id: ts-command-injection-child-process
+    message: "Potential command injection in child process shell execution with dynamic command argument."
+    languages:
+      - typescript
+      - javascript
+    severity: ERROR
+    metadata:
+      class: vulnerability
+      category: security
+      cwe: "CWE-78: OS Command Injection"
+    pattern-either:
+      - pattern: "exec($X + $Y, ...)"
+      - pattern: "execSync($X + $Y, ...)"
+      - pattern: "child_process.exec($X + $Y, ...)"
+      - pattern: "child_process.execSync($X + $Y, ...)"
+      - pattern: "exec(`...${...}...`, ...)"
+      - pattern: "execSync(`...${...}...`, ...)"
+      - pattern: "child_process.exec(`...${...}...`, ...)"
+      - pattern: "child_process.execSync(`...${...}...`, ...)"
+      - pattern: "spawn($CMD, $ARGS, {..., shell: true, ...})"
+      - pattern: "spawnSync($CMD, $ARGS, {..., shell: true, ...})"
+      - pattern: "child_process.spawn($CMD, $ARGS, {..., shell: true, ...})"
+      - pattern: "child_process.spawnSync($CMD, $ARGS, {..., shell: true, ...})"
+      - patterns:
+          - pattern-either:
+              - pattern: "exec($CMD, ...)"
+              - pattern: "execSync($CMD, ...)"
+              - pattern: "child_process.exec($CMD, ...)"
+              - pattern: "child_process.execSync($CMD, ...)"
+          - metavariable-regex:
+              metavariable: $CMD
+              regex: "^[a-zA-Z_$][a-zA-Z0-9_$]*$"

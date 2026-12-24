@@ -1,0 +1,33 @@
+{
+  "action": "opened",
+  "issue": {
+    "id": 987654321,
+    "number": 142,
+    "title": "Fix memory leak in TurnEngine loop during long sessions",
+    "body": "When running continuous sessions with 50+ turns, memory usage increases linearly.\n\nSteps to reproduce:\n1. Start a long session\n2. Execute 50 turns\n3. Observe heap dump",
+    "html_url": "https://github.com/engineering-runtime/repo/issues/142",
+    "state": "open",
+    "labels": [
+      {
+        "id": 1,
+        "name": "bug"
+      },
+      {
+        "id": 2,
+        "name": "priority:high"
+      }
+    ],
+    "user": {
+      "login": "developer-alice"
+    }
+  },
+  "repository": {
+    "full_name": "engineering-runtime/repo",
+    "name": "repo",
+    "default_branch": "main",
+    "html_url": "https://github.com/engineering-runtime/repo"
+  },
+  "sender": {
+    "login": "developer-alice"
+  }
+}
