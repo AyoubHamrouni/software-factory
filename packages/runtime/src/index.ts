@@ -6,6 +6,7 @@ export * from "./control/index.ts";
 export * from "./control-plane/index.ts";
 export * from "./engineering-runtime-session.ts";
 export * from "./execution.ts";
+export * from "./factory/index.ts";
 export * from "./host/index.ts";
 export * from "./intake/index.ts";
 export * from "./isolation/index.ts";

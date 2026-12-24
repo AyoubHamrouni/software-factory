@@ -1,7 +1,8 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { createInterface } from "node:readline";
+import { fileURLToPath } from "node:url";
 import {
 	EXECUTION_HOST_PROTOCOL_VERSION,
 	type HostConfinementMetadata,
@@ -42,17 +43,16 @@ export class ExecutionHostClient {
 		if (process.env.EXECUTION_HOST_BIN && existsSync(process.env.EXECUTION_HOST_BIN)) {
 			return process.env.EXECUTION_HOST_BIN;
 		}
-		// Search up from packages/runtime
-		const candidates = [
-			resolve(process.cwd(), "crates/execution-host/target/release/execution-host"),
-			resolve(process.cwd(), "crates/execution-host/target/debug/execution-host"),
-			resolve(process.cwd(), "../../crates/execution-host/target/debug/execution-host"),
-			resolve(process.cwd(), "../../crates/execution-host/target/release/execution-host"),
-		];
-		for (const cand of candidates) {
-			if (existsSync(cand)) return cand;
+		// Search up from this file, never from the working directory: that may be an untrusted repository.
+		let directory = dirname(fileURLToPath(import.meta.url));
+		while (dirname(directory) !== directory && basename(directory) !== "node_modules") {
+			for (const profile of ["release", "debug"]) {
+				const candidate = join(directory, "crates/execution-host/target", profile, "execution-host");
+				if (existsSync(candidate)) return candidate;
+			}
+			directory = dirname(directory);
 		}
-		return candidates[1];
+		return "execution-host (not built: run `npm run build:host`)";
 	}
 
 	get isAvailable(): boolean {
@@ -158,6 +158,10 @@ export class ExecutionHostClient {
 			await this.init();
 		}
 
+		if (signal?.aborted) {
+			throw new ExecutionHostError("Request was cancelled before it started");
+		}
+
 		if (this.activeRequest) {
 			throw new ExecutionHostError("Host is currently busy with another request");
 		}
@@ -167,6 +171,7 @@ export class ExecutionHostClient {
 			...request,
 		};
 
+		const onAbort = () => this.cancel(request.request_id);
 		return new Promise<HostTerminalMessage>((resolve, reject) => {
 			this.activeRequest = {
 				requestId: request.request_id,
@@ -175,18 +180,9 @@ export class ExecutionHostClient {
 				onOutput,
 			};
 
-			if (signal) {
-				signal.addEventListener(
-					"abort",
-					() => {
-						this.cancel(request.request_id);
-					},
-					{ once: true },
-				);
-			}
-
+			signal?.addEventListener("abort", onAbort, { once: true });
 			this.send(fullRequest);
-		});
+		}).finally(() => signal?.removeEventListener("abort", onAbort));
 	}
 
 	cancel(requestId: string): void {

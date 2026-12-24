@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -7,40 +6,7 @@ import { ArtifactStore } from "../src/artifact-store.ts";
 import { ExecutionHostClient } from "../src/host/client.ts";
 import { IsolatedVerificationExecutor } from "../src/host/executor.ts";
 import type { VerificationRequest } from "../src/verification/types.ts";
-
-/**
- * The suite verifies real OS isolation and can only run where Bubblewrap can
- * create unprivileged namespaces. Runners without a working substrate (no
- * bwrap, or userns restricted) skip with a loud reason instead of failing:
- * the isolation guarantee is then unverified there, not disproven. Local
- * Linux runs with user namespaces keep enforcing every assertion below.
- */
-function hostSubstrateAvailable(): boolean {
-	try {
-		// Mirror the engine's standard distro mounts so the probe binary can start.
-		execFileSync(
-			"bwrap",
-			[
-				"--ro-bind",
-				"/usr",
-				"/usr",
-				"--symlink",
-				"usr/lib",
-				"/lib",
-				"--symlink",
-				"usr/lib64",
-				"/lib64",
-				"--unshare-pid",
-				"--unshare-net",
-				"/usr/bin/true",
-			],
-			{ stdio: "ignore", timeout: 15000 },
-		);
-		return true;
-	} catch {
-		return false;
-	}
-}
+import { hostSubstrateAvailable } from "./helpers/sandbox.ts";
 
 const canIsolate = hostSubstrateAvailable();
 if (!canIsolate) {

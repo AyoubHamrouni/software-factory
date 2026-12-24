@@ -19,6 +19,7 @@ export interface IsolatedVerificationExecutorOptions {
 	allowNetwork?: boolean;
 	/** Host paths visible read-only at the same path inside the sandbox (installed dependencies). */
 	readOnlyMounts?: string[];
+	signal?: AbortSignal;
 }
 
 export class IsolatedVerificationExecutor implements VerificationExecutor {
@@ -26,12 +27,14 @@ export class IsolatedVerificationExecutor implements VerificationExecutor {
 	private readonly artifactStore: ArtifactStore;
 	private readonly allowNetwork: boolean;
 	private readonly readOnlyMounts: string[];
+	private readonly signal?: AbortSignal;
 
 	constructor(options: IsolatedVerificationExecutorOptions) {
 		this.client = options.client ?? new ExecutionHostClient();
 		this.artifactStore = options.artifactStore;
 		this.allowNetwork = options.allowNetwork ?? false;
 		this.readOnlyMounts = options.readOnlyMounts ?? [];
+		this.signal = options.signal;
 	}
 
 	async executeCheck(request: VerificationRequest): Promise<VerificationRun> {
@@ -91,6 +94,7 @@ export class IsolatedVerificationExecutor implements VerificationExecutor {
 					if (stream === "stdout") stdoutBuf += chunk;
 					else if (stream === "stderr") stderrBuf += chunk;
 				},
+				this.signal,
 			);
 
 			const completedAt = new Date().toISOString();
