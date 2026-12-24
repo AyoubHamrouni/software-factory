@@ -10,3 +10,14 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  # Version updates are off (limit 0). Security fixes arrive as one pull request, because
+  # separate ones all edit the same lockfile.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
