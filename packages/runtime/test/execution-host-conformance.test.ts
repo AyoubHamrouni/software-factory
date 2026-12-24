@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -47,6 +47,27 @@ if (!canIsolate) {
 	console.warn(
 		"[execution-host-conformance] SKIPPED: Bubblewrap cannot create unprivileged namespaces here; isolation is unverified on this machine, not passing.",
 	);
+}
+
+function isolatedRequest(root: string, cwd: string, command: string, args: string[]): VerificationRequest {
+	return {
+		projectId: "proj-1",
+		milestoneId: "m1",
+		taskId: "task-1",
+		attempt: 1,
+		acceptedPlanRevision: 1,
+		criterionId: "c-1",
+		criterionVersion: 1,
+		candidateTreeDigest: "digest",
+		verifierDigest: "digest",
+		command,
+		args,
+		workingDirectory: join(root, cwd),
+		candidateRoot: root,
+		environmentDescriptor: {},
+		timeoutMs: 10000,
+		authority: "auth-1",
+	};
 }
 
 describe.skipIf(!canIsolate)("Plan 20: Local OS Execution Host Conformance", () => {
@@ -163,6 +184,40 @@ describe.skipIf(!canIsolate)("Plan 20: Local OS Execution Host Conformance", () 
 		// Verify stored log artifact
 		const logContent = artifactStore.getText(run.stdoutArtifactHash!);
 		expect(logContent).toContain("Check passed cleanly");
+	});
+
+	it("runs a check in its own directory with extra read-only mounts", async () => {
+		const candidateDir = mkdtempSync(join(tempRoot, "candidate-"));
+		const dependency = mkdtempSync(join(tempRoot, "dependency-"));
+		mkdirSync(join(candidateDir, "app"));
+		writeFileSync(join(dependency, "value"), "from-dependency");
+		const executor = new IsolatedVerificationExecutor({
+			client: hostClient,
+			artifactStore,
+			readOnlyMounts: [dependency],
+		});
+		const run = await executor.executeCheck(
+			isolatedRequest(candidateDir, "app", "/usr/bin/sh", [
+				"-c",
+				`pwd; cat ${dependency}/value; ! touch ${dependency}/x 2>/dev/null`,
+			]),
+		);
+		expect(run.status).toBe("passed");
+		expect(artifactStore.getText(run.stdoutArtifactHash!)).toBe("/workspace/app\nfrom-dependency");
+	});
+
+	it("reports a sandbox or start failure as inconclusive, not as a failed check", async () => {
+		const candidateDir = mkdtempSync(join(tempRoot, "candidate-"));
+		const missingCommand = await new IsolatedVerificationExecutor({ client: hostClient, artifactStore }).executeCheck(
+			isolatedRequest(candidateDir, ".", "/no/such/command", []),
+		);
+		expect(missingCommand.status).toBe("inconclusive");
+		const missingMount = await new IsolatedVerificationExecutor({
+			client: hostClient,
+			artifactStore,
+			readOnlyMounts: ["/no/such/mount"],
+		}).executeCheck(isolatedRequest(candidateDir, ".", "/usr/bin/true", []));
+		expect(missingMount.status).toBe("inconclusive");
 	});
 
 	it("enforces timeout watchdog and kills runaway job", async () => {
