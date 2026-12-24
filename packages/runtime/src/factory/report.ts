@@ -20,24 +20,29 @@ export interface FactoryReport {
 	seconds: { total: number; agent: number };
 }
 
+/** One line without control characters: file names and check output can carry terminal commands. */
+export function plainLine(text: string): string {
+	return text.replace(/\p{Cc}+/gu, " ");
+}
+
 /** Text from the agent or a check, shown as text whatever it contains. */
 function quote(text: string): string {
 	return text
 		.trim()
 		.slice(0, 4000)
 		.split("\n")
-		.map((line) => `> ${line.replace(/[<>`[\]|\\]/g, "\\$&")}`)
+		.map((line) => `> ${plainLine(line).replace(/[<>`[\]|\\]/g, "\\$&")}`)
 		.join("\n");
 }
 
-const code = (text: string) => `\`${text.replace(/[`\r\n]/g, "?")}\``;
+const code = (text: string) => `\`${plainLine(text).replaceAll("`", "?")}\``;
 
 export function formatFactoryReport(report: FactoryReport): string {
 	const { changes, agent, checks } = report;
 	const lines = [
 		`# ${report.verdict.toUpperCase()}: ${report.taskId}`,
 		"",
-		...report.reasons.map((reason) => `- ${reason.replace(/[\r\n]+/g, " ")}`),
+		...report.reasons.map((reason) => `- ${reason}`),
 		"",
 		"## Goal",
 		"",

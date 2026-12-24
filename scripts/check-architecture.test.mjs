@@ -44,3 +44,13 @@ test("rejects legacy agent-domain leakage and legacy package imports", () => {
 	);
 	assert.ok(auditArchitecture(root).some((failure) => failure.includes("legacy agent domain type leaked")));
 });
+
+test("allows the published Pi package in the factory's agent adapter only", () => {
+	const root = fixture();
+	const source = 'import { createAgentSession } from "@earendil-works/pi-coding-agent";';
+	mkdirSync(join(root, "apps/cli/src/core/factory"));
+	writeFileSync(join(root, "apps/cli/src/core/factory/agent.ts"), source);
+	assert.deepEqual(auditArchitecture(root), []);
+	writeFileSync(join(root, "apps/cli/src/core/factory-other.ts"), source);
+	assert.deepEqual(auditArchitecture(root), ["apps/cli/src/core/factory-other.ts: imports a legacy Pi package name"]);
+});

@@ -50,6 +50,7 @@ export function auditArchitecture(repositoryRoot) {
 		failures.push("packages/agent-compat: retired compatibility package still exists");
 	}
 
+	const factoryAdapter = join(repositoryRoot, "apps", "cli", "src", "core", "factory", "/");
 	const productionRoots = [join(repositoryRoot, "apps", "cli", "src")];
 	for (const packageName of readdirSync(join(repositoryRoot, "packages"))) {
 		const sourceRoot = join(repositoryRoot, "packages", packageName, "src");
@@ -62,7 +63,8 @@ export function auditArchitecture(repositoryRoot) {
 	for (const root of productionRoots) {
 		for (const path of filesUnder(root)) {
 			const source = readFileSync(path, "utf8");
-			if (legacyPackageImport.test(source)) {
+			// The factory's agent adapter is the one place that uses the published Pi package.
+			if (legacyPackageImport.test(source) && !path.startsWith(factoryAdapter)) {
 				failures.push(`${relative(repositoryRoot, path)}: imports a legacy Pi package name`);
 			}
 			if (

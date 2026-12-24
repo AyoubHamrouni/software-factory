@@ -202,6 +202,15 @@ describe.skipIf(!hostSubstrateAvailable())("factory run", () => {
 		expect((await run(write("src/sum.js", FIXED))).verdict).toBe("proven");
 	});
 
+	it("keeps terminal commands in check output and file names out of the reasons", async () => {
+		const report = await run((context) => {
+			write("src/sum.js", "console.error('\\u001b[2J wiped'); process.exit(3);\n")(context);
+			write("\u001b[31mred.js", "1;\n")(context);
+		});
+		expect(report.reasons.join()).toContain("wiped");
+		expect(report.text + report.reasons.join()).not.toContain("\u001b");
+	});
+
 	it("refuses git metadata written by the agent (A8)", async () => {
 		const report = await run((context) => {
 			write("src/sum.js", FIXED)(context);

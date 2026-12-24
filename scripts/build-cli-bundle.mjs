@@ -18,6 +18,8 @@ const banner = {
 const allowedExternalPackages = new Set([
 	"@silvia-odwyer/photon-node",
 	"jiti",
+	// The factory loads its agent engine on demand, with that package's own data files.
+	"@earendil-works/pi-coding-agent",
 	// Optional native accelerators. Their callers fall back to JavaScript when absent.
 	"bufferutil",
 	"utf-8-validate",
@@ -81,7 +83,7 @@ function commonBuildOptions() {
 		banner,
 		bundle: true,
 		define: { ENGINEERING_RUNTIME_BUNDLED_NODE: "true" },
-		external: ["@silvia-odwyer/photon-node"],
+		external: ["@silvia-odwyer/photon-node", "@earendil-works/pi-coding-agent"],
 		format: "esm",
 		legalComments: "none",
 		logLevel: "warning",

@@ -42,8 +42,9 @@
 		"prepublishOnly": "npm run clean && npm run build"
 	},
 	"dependencies": {
-		"@engineering-runtime/runtime": "^0.1.0",
+		"@earendil-works/pi-coding-agent": "1.11.0",
 		"@engineering-runtime/providers": "^0.85.1",
+		"@engineering-runtime/runtime": "^0.1.0",
 		"@engineering-runtime/tui": "^0.85.1",
 		"@silvia-odwyer/photon-node": "0.3.4",
 		"chalk": "6.0.0",

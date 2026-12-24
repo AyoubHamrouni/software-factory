@@ -8,7 +8,7 @@ import { IsolatedVerificationExecutor } from "../host/executor.ts";
 import { attachProjectExecutor, type ProjectTaskExecutor } from "../project/runner.ts";
 import { ProjectService } from "../project/service.ts";
 import type { VerificationRun } from "../verification/types.ts";
-import { type FactoryReport, formatFactoryReport } from "./report.ts";
+import { type FactoryReport, formatFactoryReport, plainLine } from "./report.ts";
 import { type CheckOutcome, decideVerdict, reviewChanges } from "./rules.ts";
 import { FactoryStore, layOver, listRegularFiles } from "./store.ts";
 import {
@@ -122,6 +122,8 @@ export async function runFactoryTask(options: FactoryRunOptions): Promise<Factor
 			if (isInside(store.repo, secret)) {
 				throw new FactoryTaskError(`Keep the task file and heldOut outside the repository: ${secret}`);
 			}
+		}
+		for (const secret of [taskFile, dirname(dirname(runDir)), ...(heldOut ? [heldOut] : [])]) {
 			const mount = mounts.find((candidate) => isInside(candidate, secret) || isInside(secret, candidate));
 			if (mount) throw new FactoryTaskError(`Refusing to mount '${mount}': the agent could read ${secret}`);
 		}
@@ -183,16 +185,15 @@ export async function runFactoryTask(options: FactoryRunOptions): Promise<Factor
 			startedAt: new Date(started).toISOString(),
 			seconds: { total: 0, agent: 0 },
 		};
-		const decide = (stopped?: string) =>
-			Object.assign(
-				report,
-				decideVerdict({
-					...(stopped !== undefined ? { stopped } : {}),
-					review: report.changes,
-					checks: report.checks.after,
-					expectedCheckIds: task.checks.map((check) => check.id),
-				}),
-			);
+		const decide = (stopped?: string) => {
+			const { verdict, reasons } = decideVerdict({
+				...(stopped !== undefined ? { stopped } : {}),
+				review: report.changes,
+				checks: report.checks.after,
+				expectedCheckIds: task.checks.map((check) => check.id),
+			});
+			Object.assign(report, { verdict, reasons: reasons.map(plainLine) });
+		};
 
 		keepRunDir = true;
 		progress("Running the checks on the base code");
