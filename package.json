@@ -45,7 +45,7 @@
 		"test:rc": "node --test scripts/release-candidate.test.mjs",
 		"test:security:benchmark": "npm test -w @engineering-runtime/evals -- test/security-benchmark-e2e.test.ts",
 		"test:scripts": "node --test scripts/check-runtime-deps.test.mjs scripts/check-architecture.test.mjs scripts/run-harness-comparison.test.mjs scripts/runtime-consumer.test.mjs",
-		"prepare": "husky"
+		"prepare": "git config core.hooksPath .husky || exit 0"
 	},
 	"devDependencies": {
 		"@anthropic-ai/sandbox-runtime": "0.0.26",
@@ -53,7 +53,6 @@
 		"@types/node": "22.19.19",
 		"@typescript/native-preview": "7.0.0-dev.20260120.1",
 		"esbuild": "0.28.2",
-		"husky": "9.1.7",
 		"shx": "0.4.0",
 		"tsx": "4.22.1",
 		"typescript": "5.9.3"

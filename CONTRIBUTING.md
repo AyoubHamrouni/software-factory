@@ -4,6 +4,7 @@
 
 ```bash
 npm install --ignore-scripts
+git config core.hooksPath .husky   # turn on the commit and push checks
 npm run build
 npm run build:host   # sandbox runner: Linux, Rust and Bubblewrap
 ```

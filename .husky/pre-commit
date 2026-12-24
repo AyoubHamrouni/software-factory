@@ -4,9 +4,15 @@ if ! node scripts/check-lockfile-commit.mjs; then
 	exit 1
 fi
 
+before=$(git diff | git hash-object --stdin)
 echo "Running formatting, linting, and type checking..."
 if ! npm run check; then
 	echo "Checks failed. Please fix the errors before committing."
+	exit 1
+fi
+
+if [ "$before" != "$(git diff | git hash-object --stdin)" ]; then
+	echo "Formatting changed files after you staged them. Stage them again and commit."
 	exit 1
 fi
 

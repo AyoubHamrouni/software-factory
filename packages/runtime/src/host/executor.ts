@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
 import type { ArtifactStore } from "../artifact-store.ts";
 import { computeWorkspaceTreeDigest } from "../verification/manifest.ts";
 import type {
@@ -17,17 +17,24 @@ export interface IsolatedVerificationExecutorOptions {
 	client?: ExecutionHostClient;
 	artifactStore: ArtifactStore;
 	allowNetwork?: boolean;
+	/** Host paths visible read-only at the same path inside the sandbox (installed dependencies). */
+	readOnlyMounts?: string[];
+	signal?: AbortSignal;
 }
 
 export class IsolatedVerificationExecutor implements VerificationExecutor {
 	private readonly client: ExecutionHostClient;
 	private readonly artifactStore: ArtifactStore;
 	private readonly allowNetwork: boolean;
+	private readonly readOnlyMounts: string[];
+	private readonly signal?: AbortSignal;
 
 	constructor(options: IsolatedVerificationExecutorOptions) {
 		this.client = options.client ?? new ExecutionHostClient();
 		this.artifactStore = options.artifactStore;
 		this.allowNetwork = options.allowNetwork ?? false;
+		this.readOnlyMounts = options.readOnlyMounts ?? [];
+		this.signal = options.signal;
 	}
 
 	async executeCheck(request: VerificationRequest): Promise<VerificationRun> {
@@ -56,7 +63,12 @@ export class IsolatedVerificationExecutor implements VerificationExecutor {
 					guest_path: "/scratch",
 					mode: "rw",
 				},
+				...this.readOnlyMounts.map((path): HostMountSpec => ({ host_path: path, guest_path: path, mode: "ro" })),
 			];
+			const checkDirectory = relative(candidateRoot, request.workingDirectory).split(sep).join("/");
+			if (checkDirectory === ".." || checkDirectory.startsWith("../")) {
+				throw new Error(`Check directory '${request.workingDirectory}' is outside '${candidateRoot}'`);
+			}
 
 			const terminal = await this.client.execute(
 				{
@@ -65,7 +77,7 @@ export class IsolatedVerificationExecutor implements VerificationExecutor {
 					attempt: request.attempt,
 					authority_digest: request.authority,
 					argv: [request.command, ...request.args],
-					cwd: "/workspace",
+					cwd: checkDirectory ? `/workspace/${checkDirectory}` : "/workspace",
 					env: {
 						...request.environmentDescriptor,
 						TMPDIR: "/scratch",
@@ -82,6 +94,7 @@ export class IsolatedVerificationExecutor implements VerificationExecutor {
 					if (stream === "stdout") stdoutBuf += chunk;
 					else if (stream === "stderr") stderrBuf += chunk;
 				},
+				this.signal,
 			);
 
 			const completedAt = new Date().toISOString();
@@ -109,6 +122,9 @@ export class IsolatedVerificationExecutor implements VerificationExecutor {
 				status = "timeout";
 			} else if (terminal.error?.includes("cancelled")) {
 				status = "cancelled";
+			} else if (terminal.error || (terminal.exit_code === 1 && stderrBuf.startsWith("bwrap: "))) {
+				// The sandbox or the command never started: that says nothing about the candidate.
+				status = "inconclusive";
 			} else if (terminal.exit_code === 0) {
 				status = "passed";
 			} else {
@@ -119,7 +135,7 @@ export class IsolatedVerificationExecutor implements VerificationExecutor {
 				runId: randomUUID(),
 				request,
 				status,
-				exitCode: terminal.exit_code,
+				exitCode: status === "inconclusive" ? null : terminal.exit_code,
 				signal: terminal.signal,
 				stdoutArtifactHash,
 				stderrArtifactHash,
